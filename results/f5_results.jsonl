@@ -1,0 +1,4 @@
+{"arm":"R+A","constraint":"softcap=4.0","ruler":"R3_big4000","dyn0":3.692194,"dyn1":3.617010,"delta":-0.075184}
+{"arm":"R+A","constraint":"softcap=4.0","ruler":"R4_seg4","dyn0":3.721446,"dyn1":3.625425,"delta":-0.096021}
+{"arm":"R+0","constraint":"none (baseline)","ruler":"R3_big4000","dyn0":3.896481,"dyn1":3.609779,"delta":-0.286702}
+{"arm":"R+0","constraint":"none (baseline)","ruler":"R4_seg4","dyn0":3.923922,"dyn1":3.617838,"delta":-0.306084}

@@ -1,0 +1,352 @@
+[
+ {
+  "d": 3.4362,
+  "section": "3.4.2 A segment-purity guard on the memory branch",
+  "words": 405,
+  "min": 3.4362,
+  "max": 3.4362
+ },
+ {
+  "d": 3.4123,
+  "section": "5.2 Counter-arguments and rebuttals",
+  "words": 195,
+  "min": 3.4123,
+  "max": 3.4123
+ },
+ {
+  "d": 3.3679,
+  "section": "6.4 Ethical considerations",
+  "words": 311,
+  "min": 3.3679,
+  "max": 3.3679
+ },
+ {
+  "d": 3.3549,
+  "section": "3.6 Pre-training data",
+  "words": 625,
+  "min": 3.3549,
+  "max": 3.3549
+ },
+ {
+  "d": 3.3424,
+  "section": "5.5 One direction we deliberately did not take",
+  "words": 265,
+  "min": 3.3424,
+  "max": 3.3424
+ },
+ {
+  "d": 3.3007,
+  "section": "5.10 What collapse means in this architecture",
+  "words": 2026,
+  "min": 3.2258,
+  "max": 3.3756
+ },
+ {
+  "d": 3.2936,
+  "section": "3.2.2 Expert-by-expert code path",
+  "words": 442,
+  "min": 3.2936,
+  "max": 3.2936
+ },
+ {
+  "d": 3.2758,
+  "section": "4.11 The width of the het-vs-gpt2 gap over the ladder",
+  "words": 295,
+  "min": 3.2758,
+  "max": 3.2758
+ },
+ {
+  "d": 3.2724,
+  "section": "5.6 Three tiers of memory, and the one we do not build",
+  "words": 1226,
+  "min": 3.1642,
+  "max": 3.3806
+ },
+ {
+  "d": 3.2427,
+  "section": "3.1 CPTP routing",
+  "words": 187,
+  "min": 3.2427,
+  "max": 3.2427
+ },
+ {
+  "d": 3.2367,
+  "section": "5.3 What the cross-domain measurements do and do not show",
+  "words": 333,
+  "min": 3.2367,
+  "max": 3.2367
+ },
+ {
+  "d": 3.2339,
+  "section": "3.5 Training infrastructure",
+  "words": 593,
+  "min": 3.2339,
+  "max": 3.2339
+ },
+ {
+  "d": 3.2302,
+  "section": "4.3.3 A sparse-MoE control at the same budget",
+  "words": 596,
+  "min": 3.2302,
+  "max": 3.2302
+ },
+ {
+  "d": 3.2193,
+  "section": "4.5.1 The tf trajectory in full",
+  "words": 221,
+  "min": 3.2193,
+  "max": 3.2193
+ },
+ {
+  "d": 3.2182,
+  "section": "4.12 The routing-health trajectory",
+  "words": 281,
+  "min": 3.2182,
+  "max": 3.2182
+ },
+ {
+  "d": 3.1957,
+  "section": "4.1 Setup and metrics",
+  "words": 747,
+  "min": 2.992,
+  "max": 3.3994
+ },
+ {
+  "d": 3.133,
+  "section": "4.10 Downstream transfer: a fit–generalization trade-off",
+  "words": 2594,
+  "min": 3.0564,
+  "max": 3.2096
+ },
+ {
+  "d": 3.1223,
+  "section": "4.4 The five-size law (routing)",
+  "words": 191,
+  "min": 3.1223,
+  "max": 3.1223
+ },
+ {
+  "d": 3.1036,
+  "section": "2.2 Why the aux loss is a workaround",
+  "words": 292,
+  "min": 3.1036,
+  "max": 3.1036
+ },
+ {
+  "d": 3.0983,
+  "section": "5.7 An observed risk in long-horizon training, what it costs",
+  "words": 332,
+  "min": 3.0983,
+  "max": 3.0983
+ },
+ {
+  "d": 3.0938,
+  "section": "5. Discussion",
+  "words": 1311,
+  "min": 2.9598,
+  "max": 3.2278
+ },
+ {
+  "d": 3.0847,
+  "section": "3.1.4 How the routing weight itself is updated",
+  "words": 783,
+  "min": 3.0847,
+  "max": 3.0847
+ },
+ {
+  "d": 3.0798,
+  "section": "5.8 What this model is not: no post-training",
+  "words": 505,
+  "min": 3.0798,
+  "max": 3.0798
+ },
+ {
+  "d": 3.0794,
+  "section": "3.1.2 The Kraus family",
+  "words": 451,
+  "min": 3.0794,
+  "max": 3.0794
+ },
+ {
+  "d": 3.0744,
+  "section": "Data and code availability",
+  "words": 587,
+  "min": 3.0744,
+  "max": 3.0744
+ },
+ {
+  "d": 3.056,
+  "section": "6.5 Detailed reproducibility recipe",
+  "words": 261,
+  "min": 3.056,
+  "max": 3.056
+ },
+ {
+  "d": 3.0464,
+  "section": "4.13 What would falsify the story",
+  "words": 477,
+  "min": 3.0464,
+  "max": 3.0464
+ },
+ {
+  "d": 3.0297,
+  "section": "5.9 The routing weight is our load-balancing term",
+  "words": 1594,
+  "min": 2.92,
+  "max": 3.1394
+ },
+ {
+  "d": 3.0205,
+  "section": "4.3 het vs gpt2 (matched depth/params)",
+  "words": 323,
+  "min": 3.0205,
+  "max": 3.0205
+ },
+ {
+  "d": 3.0171,
+  "section": "4.7 Chinchilla-scale cross-check (2.49B tokens)",
+  "words": 1591,
+  "min": 2.9788,
+  "max": 3.0555
+ },
+ {
+  "d": 3.0159,
+  "section": "5.1 The mechanism of the structure advantage (detailed)",
+  "words": 354,
+  "min": 3.0159,
+  "max": 3.0159
+ },
+ {
+  "d": 3.0067,
+  "section": "4.2 V60 size law (het)",
+  "words": 199,
+  "min": 3.0067,
+  "max": 3.0067
+ },
+ {
+  "d": 2.9886,
+  "section": "4.9 Qualitative analysis: what the experts do",
+  "words": 195,
+  "min": 2.9886,
+  "max": 2.9886
+ },
+ {
+  "d": 2.9832,
+  "section": "4.2.2 The plateau at 842M",
+  "words": 276,
+  "min": 2.9832,
+  "max": 2.9832
+ },
+ {
+  "d": 2.9818,
+  "section": "6.6 The scope of the claims (a careful statement)",
+  "words": 314,
+  "min": 2.9818,
+  "max": 2.9818
+ },
+ {
+  "d": 2.9518,
+  "section": "2. Related Work",
+  "words": 728,
+  "min": 2.9106,
+  "max": 2.9929
+ },
+ {
+  "d": 2.9171,
+  "section": "4. Experiments",
+  "words": 302,
+  "min": 2.9171,
+  "max": 2.9171
+ },
+ {
+  "d": 2.9149,
+  "section": "4.8 Error analysis and seeds",
+  "words": 599,
+  "min": 2.9149,
+  "max": 2.9149
+ },
+ {
+  "d": 2.9141,
+  "section": "4.7.1 What the long run shows about the memory branch",
+  "words": 548,
+  "min": 2.9141,
+  "max": 2.9141
+ },
+ {
+  "d": 2.9058,
+  "section": "4.5 The routing-health window: the mask, the attractor, and ",
+  "words": 485,
+  "min": 2.9058,
+  "max": 2.9058
+ },
+ {
+  "d": 2.8806,
+  "section": "7. Reproducibility statement",
+  "words": 518,
+  "min": 2.8806,
+  "max": 2.8806
+ },
+ {
+  "d": 2.8761,
+  "section": "6. Conclusion",
+  "words": 733,
+  "min": 2.8613,
+  "max": 2.891
+ },
+ {
+  "d": 2.8353,
+  "section": "3.2 Heterogeneous experts",
+  "words": 1247,
+  "min": 2.829,
+  "max": 2.8417
+ },
+ {
+  "d": 2.8241,
+  "section": "4.6 Slot-replacement ablation (14 arms, table provisional, s",
+  "words": 573,
+  "min": 2.8241,
+  "max": 2.8241
+ },
+ {
+  "d": 2.7783,
+  "section": "1. Introduction",
+  "words": 1463,
+  "min": 2.7481,
+  "max": 2.8085
+ },
+ {
+  "d": 2.777,
+  "section": "5.4 An experiment the corpus labels make possible",
+  "words": 339,
+  "min": 2.777,
+  "max": 2.777
+ },
+ {
+  "d": 2.753,
+  "section": "Abstract",
+  "words": 451,
+  "min": 2.753,
+  "max": 2.753
+ },
+ {
+  "d": 2.7441,
+  "section": "2.4 Three currents this work sits between",
+  "words": 296,
+  "min": 2.7441,
+  "max": 2.7441
+ },
+ {
+  "d": 2.7333,
+  "section": "4.2.1 Ablation of the size-law slope",
+  "words": 405,
+  "min": 2.7333,
+  "max": 2.7333
+ },
+ {
+  "d": 2.5892,
+  "section": "4.3.2 A matched iso-pool control: what heterogeneity alone i",
+  "words": 190,
+  "min": 2.5892,
+  "max": 2.5892
+ }
+]

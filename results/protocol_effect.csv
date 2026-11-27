@@ -1,0 +1,15 @@
+# protocol cost = CE(dyn0) - CE(dyn1) for arms trained with TABBY_DYNEXP=1
+# positive = the arm is under-rated by the prefix-free protocol
+# source: MAIN_PAPER §4.15.5 and §4.16; see docs/PROTOCOL.md
+# columns: steps,tokens_m,arm,ruler,ce_dyn0,ce_dyn1,delta
+steps,tokens_m,arm,ruler,ce_dyn0,ce_dyn1,delta
+6006,98,C-group probe,old4000,NA,NA,0.006-0.029
+22022,361,one-epoch checkpoints (16 arms),old4000,NA,NA,0.033-0.077
+45062,754.9,700-set arm,val_big,4.074043,4.025991,0.048052
+45062,754.9,700-set arm,val_unseen,4.121996,4.053506,0.068490
+66067,1080,R0,old4000,NA,NA,0.0525
+132134,2165,het bare,val_big,4.164973,3.855195,0.309778
+132134,2165,het bare,val_unseen,4.194046,3.863071,0.330975
+140000,2294,dense gpt2 control,val_big,3.868164,3.879066,-0.010902
+152000,2490,het bare (R+0),val_big,3.896481,3.609779,0.286702
+152000,2490,het bare (R+0),val_unseen,3.923922,3.617838,0.306084

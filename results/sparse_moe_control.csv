@@ -1,0 +1,15 @@
+# Sparse-MoE control at the 452.8M-token budget (NOT compute-matched)
+# source (data centre): B13_RESULTS_20261030/{B13_MOE_TOPK1_s42,B13_MOE_TOPK2_CLEAN_s42,B13_MOE_TOPK2_CLEAN_s43}
+#   top-1: eval_per_1k.jsonl, 7 points, last at step 27636 -> 5.0810
+#   top-2 CLEAN s42/s43: cross_domain_4000.log first CE line -> 4.6704 / 4.8576
+#   (the _CLEAN arms have no per-1k curve; only the cross-domain log survives)
+# CAVEAT: the MoE arms activate 1/8 or 2/8 experts per token (12.5% / 25% of pool
+#   arithmetic); the het arm evaluates all five atoms every token (100%). This is a
+#   param-matched and token-matched comparison, not a FLOP-matched one.
+# aux-loss health in the MoE arms (top-2 CLEAN s42): per-expert share 0.124-0.127,
+#   Gini 0.0056, normalised entropy 1.0000 -- i.e. the conventional loss worked.
+arm,routing,experts_active_per_token,terminal_ce,source_file
+het_S2,CPTP + detached prior,5 of 5,3.6883,MAIN_PAPER 4.2
+B13_MOE_TOPK1_s42,Switch top-1 + aux 0.01,1 of 8,5.0810,eval_per_1k.jsonl
+B13_MOE_TOPK2_CLEAN_s42,Switch top-2 + aux 0.01,2 of 8,4.6704,cross_domain_4000.log
+B13_MOE_TOPK2_CLEAN_s43,Switch top-2 + aux 0.01,2 of 8,4.8576,cross_domain_4000.log

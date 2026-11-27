@@ -1,0 +1,18 @@
+{
+ "macro_acc": 0.712,
+ "per_task": {
+  "adjunct_island": 0.576,
+  "anaphor_gender_agreement": 0.622,
+  "determiner_noun_agreement_1": 0.888,
+  "irregular_past_participle_adjectives": 0.616,
+  "passive_1": 0.821,
+  "principle_A_case_1": 1.0,
+  "regular_plural_subject_verb_agreement_1": 0.774,
+  "wh_questions_object_gap": 0.399
+ },
+ "ckpt": "/root/EXAM/cur_Rp0.pt",
+ "ckpt_md5": "d11137caaca22ae276e21c3b7b4441c1",
+ "tau": 0.5383327603340149,
+ "subtasks_used": 8,
+ "subtasks_total": 67
+}

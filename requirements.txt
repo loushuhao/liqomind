@@ -1,0 +1,6 @@
+# Runtime for code/reference/ (the model and trainer) and code/collapse_sim.
+# The gates in verify/ and code/build/ need only the standard library, except
+# nature_style.py and the figure scripts, which need nothing beyond what is here.
+torch>=2.1,<3          # developed and released runs on 2.3.0+cu121
+numpy>=1.24            # the token streams are .npy
+matplotlib>=3.7        # only for regenerating paper/figs; not needed to run a model

@@ -1,0 +1,86 @@
+{
+ "method": {
+  "detector": "Fast-DetectGPT conditional-probability curvature, this repository",
+  "model": "gpt2 (OpenAI GPT-2 124M)",
+  "params": 124439808,
+  "seq_len": 512,
+  "chunks_per_text": 6,
+  "mask_ratio": 0.15,
+  "seed": 20261123
+ },
+ "calibration": {
+  "generated_median": 4.059,
+  "human_median": 3.4659,
+  "direction": "CONFIRMED: generated scores HIGHER, larger d = more machine-like",
+  "per_generated": [
+   {
+    "n_chunks": 1,
+    "d_median": 4.1955,
+    "d_min": 4.1955,
+    "d_max": 4.1955
+   },
+   {
+    "n_chunks": 1,
+    "d_median": 4.105,
+    "d_min": 4.105,
+    "d_max": 4.105
+   },
+   {
+    "n_chunks": 1,
+    "d_median": 3.8225,
+    "d_min": 3.8225,
+    "d_max": 3.8225
+   },
+   {
+    "n_chunks": 1,
+    "d_median": 4.013,
+    "d_min": 4.013,
+    "d_max": 4.013
+   }
+  ],
+  "per_human": [
+   {
+    "n_chunks": 6,
+    "d_median": 3.4659,
+    "d_min": 3.0171,
+    "d_max": 3.6374
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.3296,
+    "d_min": 2.5684,
+    "d_max": 3.7075
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.576,
+    "d_min": 2.8879,
+    "d_max": 3.6772
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.465,
+    "d_min": 3.1099,
+    "d_max": 3.7573
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.4989,
+    "d_min": 1.8744,
+    "d_max": 4.0564
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.5885,
+    "d_min": 0.7933,
+    "d_max": 3.9069
+   },
+   {
+    "n_chunks": 6,
+    "d_median": 3.3502,
+    "d_min": 2.7765,
+    "d_max": 3.8037
+   }
+  ]
+ }
+}

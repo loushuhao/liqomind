@@ -1,0 +1,5 @@
+  class: GPT2
+  built with: dim,layers,heads,vocab,ctx,ffn_ratio,rope
+  forward ok, logits (2, 64, 50257)
+  params 124446468
+TEST_OK

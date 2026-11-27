@@ -1,0 +1,145 @@
+{
+ "_status": "7 of 7 arms complete for PTB and WikiText-2. BLiMP: 2 of 7 arms on an 8-subtask subset; batch running.",
+ "_machine": "23818 (NVIDIA vGPU-48GB)",
+ "_protocol": "GPT-2 BPE 50257, whole split in one pass, 4096-token windows; dyn0 = prefix-free 4096; dyn1 = 4608 with the 511 real preceding tokens",
+ "_bug": "the driver grepped the first `CE=` line, but an --eval_dyn 1 invocation prints the dyn0 line twice before the dyn1 line, so every 'dyn1' value produced by that driver is a re-read of dyn0. All dyn1 readings from it are void and must be re-measured with grep 'eval_dyn=1' | tail -1.",
+ "ptb_anchor": {
+  "gpt2_published_word_level_ppl": 65.85,
+  "note": "different data budget; NOT comparable"
+ },
+ "arms": {
+  "R+0": {
+   "ckpt_md5": "d11137caaca22ae276e21c3b7b4441c1",
+   "ptb": {
+    "dyn0_ce": 4.170993,
+    "dyn0_ppl": 64.7797,
+    "dyn1_ce": 3.927952,
+    "dyn1_ppl": 50.8028,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.250964,
+    "dyn0_ppl": 70.173,
+    "dyn1_ce": 3.92018,
+    "dyn1_ppl": 50.4095,
+    "dyn1_verified": true
+   }
+  },
+  "R+A": {
+   "ckpt_md5": "4fe8473e5afd342d2456cc4eb60c5719",
+   "ptb": {
+    "dyn0_ce": 4.149482,
+    "dyn0_ppl": 63.4011,
+    "dyn1_ce": 4.03268,
+    "dyn1_ppl": 56.4119,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.220951,
+    "dyn0_ppl": 68.0982,
+    "dyn1_ce": 4.084676,
+    "dyn1_ppl": 59.4227,
+    "dyn1_verified": true
+   }
+  },
+  "R+B": {
+   "ptb": {
+    "dyn0_ce": 4.055837,
+    "dyn0_ppl": 57.7334,
+    "dyn1_ce": 3.923337,
+    "dyn1_ppl": 50.5689,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.103313,
+    "dyn0_ppl": 60.5406,
+    "dyn1_ce": 3.954193,
+    "dyn1_ppl": 52.1536,
+    "dyn1_verified": true
+   }
+  },
+  "R+C": {
+   "ptb": {
+    "dyn0_ce": 4.049918,
+    "dyn0_ppl": 57.3927,
+    "dyn1_ce": 3.918442,
+    "dyn1_ppl": 50.322,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.092624,
+    "dyn0_ppl": 59.8969,
+    "dyn1_ce": 3.937171,
+    "dyn1_ppl": 51.2734,
+    "dyn1_verified": true
+   }
+  },
+  "C_HET_S2ENV": {
+   "trained_with_prefix": true,
+   "ptb": {
+    "dyn0_ce": 4.192717,
+    "dyn0_ppl": 66.2024,
+    "dyn1_ce": 4.04081,
+    "dyn1_ppl": 56.8724,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.233724,
+    "dyn0_ppl": 68.9736,
+    "dyn1_ce": 4.049672,
+    "dyn1_ppl": 57.3786,
+    "dyn1_verified": true
+   }
+  },
+  "C_HET_NOPREFIX": {
+   "trained_with_prefix": false,
+   "ptb": {
+    "dyn0_ce": 4.033619,
+    "dyn0_ppl": 56.4649,
+    "dyn1_ce": 4.01449,
+    "dyn1_ppl": 55.395,
+    "dyn1_verified": true
+   },
+   "wt2": {
+    "dyn0_ce": 4.092134,
+    "dyn0_ppl": 59.8675,
+    "dyn1_ce": 4.056327,
+    "dyn1_ppl": 57.7617,
+    "dyn1_verified": true
+   }
+  },
+  "C2_GPT2_FWBIG": {
+   "kind": "dense",
+   "ckpt": "40747_C2_GPT2_FWBIG/step_final.pt",
+   "step": 152000,
+   "geom": {
+    "dim": 768,
+    "layers": 12,
+    "heads": 12,
+    "rope": true,
+    "ffn_ratio": 4.056
+   },
+   "ptb": {
+    "dyn0_ce": 4.179156,
+    "dyn0_ppl": 65.3107,
+    "dyn1": "n/a — no prefix branch, dyn0 is its best-conditioned reading"
+   },
+   "wt2": {
+    "dyn0_ce": 4.187745,
+    "dyn0_ppl": 65.8741,
+    "dyn1": "n/a — same reason"
+   }
+  }
+ },
+ "pending": {
+  "blimp": "8 of 67 subtasks, one arm. The full exam is ~5 min/subtask/arm on this hardware, so 67 x 7 is out of scope for this session; the subset is reported as a subset."
+ },
+ "blimp_subset": {
+  "subtasks_used": 8,
+  "subtasks_total": 67,
+  "protocol": "dyn0 (each arm's best-conditioned reading)",
+  "C_HET_NOPREFIX": 0.653625,
+  "R+B": 0.66325,
+  "_note": "8 of 67 subtasks. A batch covering R+C, R+A, R+0, C_HET_S2ENV is running on 23818; results are appended as they land."
+ }
+}

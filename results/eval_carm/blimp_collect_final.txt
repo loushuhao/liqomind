@@ -1,0 +1,11 @@
+  arm                 macro  ckpt_md5
+  C_HET_NOPREFIX    0.89013  2040e3cd9a4e25a0
+  C_HET_S2ENV       0.63350  e4d29f8fedb4944a
+  Rp0               0.71200  d11137caaca22ae2
+  RpA               0.65363  4fe8473e5afd342d
+  RpB               0.66325  7a5310faf1323d1b
+  RpC               0.67112  9d5e01bf24537faf
+
+  臂数 6
+  md5 全部互不相同: True
+  tau 全部互不相同: True

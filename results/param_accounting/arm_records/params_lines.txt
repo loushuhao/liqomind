@@ -1,0 +1,6 @@
+# The [params] line each arm's trainer printed, quoted verbatim
+# source: data-disk/VAULT_V50B/<arm>/<arm>.log on the data centre
+
+S2_HET_V38   [params] arm=A2 pool=het5 total=124498013 live=120893153 (97.1%)  vs gpt2 124439808: +0.0468%
+S1_ISO_V42   [params] arm=A2 pool=iso total=124534865 live=121510589 (97.6%)  vs gpt2 124439808: +0.0764%
+G1_C4_s42    [params] 124446468 (OpenAI gpt2 = 124,439,808, diff +0.0054%)

@@ -1,0 +1,16 @@
+# LIQOMIND five-size ladder (het arm), 1 epoch = 452.8M tokens
+# source: MAIN_PAPER §4.2.3 "Data-point-by-point: the five-size ladder"
+# terminal CE is measured prefix-free (dyn0) on the C4 held-out set
+# columns: params_m_nominal,params_m_actual,dim,layers,heads,terminal_ce,provenance
+#
+# TWO parameter columns on purpose. The paper's log-linear fit of §4.2.1 uses
+# params_m_actual on the x-axis (a = 4.745, b = 0.391, R^2 = 0.969). Fitting the
+# NOMINAL labels instead returns a = 4.712, b = 0.375 -- a real trap, and one this
+# release shipped into for a while. If your fit does not reproduce the paper's
+# coefficients, check which column you read.
+params_m_nominal,params_m_actual,dim,layers,heads,terminal_ce,provenance
+48,51.8,512,12,8,4.1120,V60_ARMS/EHE-48M/cross_T4096.json
+124,124.5,672,16,12,3.8804,V60_ARMS/EHE-124M/cross_domain_4000.json
+400,341.5,1152,23,16,3.7461,EHE_400M_PLAN2 (rule-compliant rebalanced config)
+532,501.8,1280,24,16,3.6782,V60_ARMS/EHE-532M_cross_T4096.json
+842,842.1,1536,28,16,3.6324,EHE_842M_ARCHIVE

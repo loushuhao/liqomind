@@ -1,0 +1,191 @@
+[
+ {
+  "d": 3.5904,
+  "section": "3.1 Full proof of Theorem 3.1 (the window)",
+  "words": 1006,
+  "min": 3.3684,
+  "max": 3.8125
+ },
+ {
+  "d": 3.5424,
+  "section": "2.1 The category structure (object / morphism / composition ",
+  "words": 190,
+  "min": 3.5424,
+  "max": 3.5424
+ },
+ {
+  "d": 3.5245,
+  "section": "2. The CPTP Routing Algebra",
+  "words": 347,
+  "min": 3.5245,
+  "max": 3.5245
+ },
+ {
+  "d": 3.3531,
+  "section": "3. The Health Window",
+  "words": 700,
+  "min": 3.1686,
+  "max": 3.5376
+ },
+ {
+  "d": 3.3459,
+  "section": "4.1 The ODE's three properties (complete)",
+  "words": 289,
+  "min": 3.3459,
+  "max": 3.3459
+ },
+ {
+  "d": 3.3179,
+  "section": "11.1 The three tiers, in the language of the theory",
+  "words": 472,
+  "min": 3.3179,
+  "max": 3.3179
+ },
+ {
+  "d": 3.2831,
+  "section": "9.2 Theory to implementation: which object carries which cla",
+  "words": 686,
+  "min": 3.2831,
+  "max": 3.2831
+ },
+ {
+  "d": 3.2812,
+  "section": "4. The Attractor ODE",
+  "words": 476,
+  "min": 3.0425,
+  "max": 3.5199
+ },
+ {
+  "d": 3.2763,
+  "section": "4.3 The routing weight: what the theory says about it, and w",
+  "words": 1410,
+  "min": 3.1622,
+  "max": 3.3904
+ },
+ {
+  "d": 3.2525,
+  "section": "5.2 The depth profile: a two-regime picture",
+  "words": 344,
+  "min": 3.2525,
+  "max": 3.2525
+ },
+ {
+  "d": 3.2223,
+  "section": "8.1 The repair mechanism, deeper",
+  "words": 452,
+  "min": 3.2223,
+  "max": 3.2223
+ },
+ {
+  "d": 3.2189,
+  "section": "11.4 What this does not establish",
+  "words": 323,
+  "min": 3.2189,
+  "max": 3.2189
+ },
+ {
+  "d": 3.2165,
+  "section": "6. Resolving the 21% vs 0.003%",
+  "words": 1208,
+  "min": 3.0567,
+  "max": 3.3763
+ },
+ {
+  "d": 3.1997,
+  "section": "9. How much each claim is worth A note on statistical report",
+  "words": 249,
+  "min": 3.1997,
+  "max": 3.1997
+ },
+ {
+  "d": 3.1492,
+  "section": "5.4 Why the last layer is uniform: the readout argument",
+  "words": 337,
+  "min": 3.1492,
+  "max": 3.1492
+ },
+ {
+  "d": 3.1439,
+  "section": "1.1 What LER refers to, and what it does not",
+  "words": 387,
+  "min": 3.1439,
+  "max": 3.1439
+ },
+ {
+  "d": 3.1388,
+  "section": "10.1 Open questions",
+  "words": 732,
+  "min": 3.1388,
+  "max": 3.1388
+ },
+ {
+  "d": 3.1378,
+  "section": "11.2 A capacity bound on the mid tier",
+  "words": 592,
+  "min": 3.0904,
+  "max": 3.1851
+ },
+ {
+  "d": 3.1361,
+  "section": "1.3 Where this sits in the literature",
+  "words": 286,
+  "min": 3.1361,
+  "max": 3.1361
+ },
+ {
+  "d": 3.1261,
+  "section": "2.2 The A1′ lemma (per-token domain)",
+  "words": 217,
+  "min": 3.1261,
+  "max": 3.1261
+ },
+ {
+  "d": 3.102,
+  "section": "5. The Five-Size Law",
+  "words": 245,
+  "min": 3.102,
+  "max": 3.102
+ },
+ {
+  "d": 3.088,
+  "section": "10.4 The limits of the theory (honest statement)",
+  "words": 360,
+  "min": 3.088,
+  "max": 3.088
+ },
+ {
+  "d": 3.0597,
+  "section": "7. Token-level Microstructure",
+  "words": 183,
+  "min": 3.0597,
+  "max": 3.0597
+ },
+ {
+  "d": 2.9331,
+  "section": "5.1 A partial proof of the five-size law (conjecture)",
+  "words": 769,
+  "min": 2.8328,
+  "max": 3.0333
+ },
+ {
+  "d": 2.8995,
+  "section": "Abstract",
+  "words": 303,
+  "min": 2.8995,
+  "max": 2.8995
+ },
+ {
+  "d": 2.8566,
+  "section": "1.2 A formalism, not a platform",
+  "words": 1211,
+  "min": 2.8467,
+  "max": 2.8665
+ },
+ {
+  "d": 2.7095,
+  "section": "9.1 Comparison with the dense scaling laws",
+  "words": 183,
+  "min": 2.7095,
+  "max": 2.7095
+ }
+]

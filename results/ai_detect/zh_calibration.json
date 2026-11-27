@@ -1,0 +1,9 @@
+{
+ "model": "uer/gpt2-chinese-cluecorpussmall",
+ "params": 102068736,
+ "generated": 0.863,
+ "human_abstract_median": 3.6407499999999997,
+ "human_abstract_min": 2.9057,
+ "human_abstract_max": 3.9029,
+ "direction": "smaller d = more machine-like"
+}

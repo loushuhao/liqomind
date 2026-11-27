@@ -1,0 +1,24 @@
+### /tmp/ev_Rp0_ptb_1.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.170993 PPL=64.7797
+[EVAL-DYN] eval_dyn=1 启用带前缀评测：前缀取法 pv[:, -512:-1]（511 个，真前缀）
+[EVAL-ONLY] eval_dyn=1 (native, 4608 w/ 511 real prefix): CE=3.927952 PPL=50.8028
+### /tmp/ev_Rp0_ptb_2.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.170993 PPL=64.7797
+[EVAL-DYN] eval_dyn=2 无关前缀对照：前缀取 val[(i+1024)%%N][-512:-1]（另一行的末 511）
+[EVAL-ONLY] eval_dyn=2 (irrelevant prefix, 4608 w/ 511 tokens from row (i+1024)%N): CE=3.874186 PPL=48.1435
+### /tmp/ev_Rp0_ptb_3.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.170993 PPL=64.7797
+[EVAL-DYN] eval_dyn=3 全 EOS 前缀对照：tail = 全 50256（零语义）
+[EVAL-ONLY] eval_dyn=3 (all-EOS prefix, 4608 w/ 511 x 50256): CE=4.781496 PPL=119.2827
+### /tmp/ev_Rp0_wt2_1.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.250964 PPL=70.1730
+[EVAL-DYN] eval_dyn=1 启用带前缀评测：前缀取法 pv[:, -512:-1]（511 个，真前缀）
+[EVAL-ONLY] eval_dyn=1 (native, 4608 w/ 511 real prefix): CE=3.920180 PPL=50.4095
+### /tmp/ev_Rp0_wt2_2.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.250964 PPL=70.1730
+[EVAL-DYN] eval_dyn=2 无关前缀对照：前缀取 val[(i+1024)%%N][-512:-1]（另一行的末 511）
+[EVAL-ONLY] eval_dyn=2 (irrelevant prefix, 4608 w/ 511 tokens from row (i+1024)%N): CE=3.926712 PPL=50.7399
+### /tmp/ev_Rp0_wt2_3.txt
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.250964 PPL=70.1730
+[EVAL-DYN] eval_dyn=3 全 EOS 前缀对照：tail = 全 50256（零语义）
+[EVAL-ONLY] eval_dyn=3 (all-EOS prefix, 4608 w/ 511 x 50256): CE=4.767401 PPL=117.6131

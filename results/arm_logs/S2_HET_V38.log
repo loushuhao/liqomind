@@ -1,0 +1,1831 @@
+[LAUNCHB] ARM=S2_HET_V38 pool=het5 scale=n_free gen5=1 stu_wd=1.0
+[LAUNCHB] data=<DATA_ROOT>/V50B_DATA/data_c4 out=<DATA_ROOT>/V50B/S2_HET_V38 points=32
+[LIBRARY-BASE] 生产本体按路径载入：<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/cascade_memory_fast_base.py
+[MX-WIRE] trainer_module=tabby8_het_train  pool_kind=het5  (recorded because a wrong trainer/pool pairing is otherwise invisible in the logs)
+[CONFIG-ENV] model=tabby-matrix arm=A2 pool=het5 pool_role=homogeneous-baseline ring=1 dim=768 layers=12 heads=12 seq=4096 batch=4 steps=27636 tokens=452788224 schedule=WSD peak=0.0003 eta_min=1e-05 warm_tokens=1024000 warm_steps=62 decay_frac=0.1 wd=0.1 betas=0.9/0.95 clip=1.0 seed=42 precision=fp32 optim=AdamW(fused) compile=0 ffn_h=376 data_md5=4b91a25d66ac7d0aba6306d145704e78 data_rows=110546 val_md5=cbb6010471a466827ed718b2b0bc0419 val_rows=4000 tag=A2I-4096 eval_steps=306,611,1221,2002,2442,3663,4004,6006,8008,10010,12012,14014,16016,18018,20020,22022,24024,24875,25100,25325,25550,25775,26000,26026,26225,26450,26675,26900,27125,27350,27575,27636
+[CONFIG-PATH] data=<DATA_ROOT>/V50B_DATA/data_c4/train_4096.npy val=<DATA_ROOT>/V50B_DATA/data_c4/val_4096.npy out=<DATA_ROOT>/V50B/S2_HET_V38
+[CALIBER-ENV] TABBY_CHUNK=256 TABBY_COMPILE=0 TABBY_DYNEXP=1 TABBY_EC_THRESH=45.0 TABBY_EXCONV_CKPT=1 TABBY_FFN_H=376 TABBY_FREECACHE=0 TABBY_FUSECE=0 TABBY_GEN5=1 TABBY_GEN5_BIAS=1.5 TABBY_GEN5_FAST=1 TABBY_GRADCKPT=1 TABBY_HET_CAP=1.0 TABBY_HET_CONV=1 TABBY_HET_CONV_HW=500 TABBY_HET_CONV_K=2 TABBY_HET_MINCAP=0 TABBY_HET_RET=1 TABBY_HET_RET_HW=64 TABBY_IPRREUSE=1 TABBY_LAST40=0 TABBY_LIB=0 TABBY_LOCALWIN=512 TABBY_LOCK_K=8 TABBY_MEM_CLASS=memts TABBY_MEM_LEVELS=3 TABBY_MEM_NC=16 TABBY_MEM_NOGRAD=0 TABBY_MEM_ON=1 TABBY_MEM_OUTSIDE_CKPT=1 TABBY_MEM_P=8 TABBY_NOF6HOOK=1 TABBY_NOITEM=0 TABBY_NU_W=384,0,0,725,0 TABBY_READ=mem+win TABBY_RET_EPSMAX=0.05 TABBY_ROUTEP=0 TABBY_SCALE_MODE=n_free TABBY_STU_INPOOL=1 TABBY_STU_WD=1.0 TABBY_TOPK=3 TABBY_WIN_BACKEND=fused TABBY_WIN_DA=384 TABBY_WKMASK=1 TABBY_WSTU_OFF=1
+[CALIBER-ENV] wsd=matrix(copy of gpt2_matrix.wsd_lr) betas=0.9/0.95 wd=0.1 optimizer=AdamW(fused) warm_steps=62 eval_steps=[306, 611, 1221, 2002, 2442, 3663, 4004, 6006, 8008, 10010, 12012, 14014, 16016, 18018, 20020, 22022, 24024, 24875, 25100, 25325, 25550, 25775, 26000, 26026, 26225, 26450, 26675, 26900, 27125, 27350, 27575, 27636]
+[CALIBER-JSON] {"arm": "A2", "batch": 4, "chunk": "256", "clip": 1.0, "cmd": "/root/miniconda3/bin/python3 -u <DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby_matrix_run.py", "code": {"cascade_memory_fast.py": "7561399725b8", "local_softmax.py": "82057647ca70", "mx_build.py": "bdd78e1a08ee", "tabby8_het_train.py": "8551b353046f", "tabby8_iso_train.py": "53e182d50d3e", "tabby8_pool_mx.py": "beb7407c3397", "tabby_matrix_run.py": "36c5684a9895"}, "decay_frac": 0.1, "dim": 768, "eta_min": 1e-05, "ffn_h": "376", "gradckpt": "1", "heads": 12, "layers": 12, "localwin": "512", "lock_k": "8", "mx_chunk": null, "mx_extra": null, "n1": null, "n2": {"c": false, "d": false, "mode": "0", "module_file": "<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/cascade_memory_fast.py", "requested": null, "w": false}, "peak": 0.0003, "pool": "het5", "read": "mem+win", "ring": "1", "route_mask": "0", "seed": 42, "seq": 4096, "source": "effective env at trainer startup, after mx_build.apply_arm_env", "steps": 27636, "tag": "A2I-4096", "tokens": 452788224, "warm_tokens": 1024000, "wd": 0.1, "win_da": "384", "wkmask": "1", "written_at": "2026-10-27 23:10:16"}
+[MX] arm=A2 seq=4096 steps=27636 warm_steps=62 milestones=[306, 611, 1221, 2002, 2442, 3663, 4004, 6006, 8008, 10010, 12012, 14014, 16016, 18018, 20020, 22022, 24024, 24875, 25100, 25325, 25550, 25775, 26000, 26026, 26225, 26450, 26675, 26900, 27125, 27350, 27575, 27636]
+[NOF6] ★F6 hook 已绕开（试验用）
+[T0] 实例几何: dim=768 heads=12 HD=64 ffn_ratio=0.5 n_experts=5
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[MX] read=mem+win localwin=512 win_da=384 ffn_h=376 mem=MemTS
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[LIB-ADAPTER] embedding attached: shape=(50257, 768)
+[V6] embedding 已挂到图书馆全局位: shape=(50257, 768)
+[SINPOS] active=False  raw TABBY_SINPOS='0'
+[WIN-C] impl=chunk backend=fused C=256(env=None) nk=3 每query搬key=768 并集=767 效率=66.8% 窗口=512 T=512 走分块=True module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/local_softmax.py
+[WIN-F] ★fused 生效：EFFICIENT_ATTENTION 已接受本形状（B=2 H*nc=24 C=256 S=768 hd=32 T=512）⇒ 窗口段走融合核
+[TOPK] active k=3 N=5 mode=mask 语义=掩码插在最后一次归一化之后、与专家输出相乘之前 · 保留专家数均值=3.00 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+/root/miniconda3/lib/python3.12/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+[BBC] active=False  raw TABBY_BBC_FFN='0'  mode=ffn_only  module=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[params] arm=A2 pool=het5 total=124498013 live=120893153 (97.1%)  vs gpt2 124439808: +0.0468%
+[CALIBER-JSON] {"arm": "A2", "batch": 4, "chunk": "256", "chunk_model": -1, "clip": 1.0, "cmd": "/root/miniconda3/bin/python3 -u <DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby_matrix_run.py", "code": {"cascade_memory_fast.py": "7561399725b8", "local_softmax.py": "82057647ca70", "mx_build.py": "bdd78e1a08ee", "tabby8_het_train.py": "8551b353046f", "tabby8_iso_train.py": "53e182d50d3e", "tabby8_pool_mx.py": "beb7407c3397", "tabby_matrix_run.py": "36c5684a9895"}, "decay_frac": 0.1, "dim": 768, "eta_min": 1e-05, "ffn_h": "376", "gradckpt": "1", "heads": 12, "layers": 12, "live_params": 120893153, "localwin": "512", "localwin_model": 512, "lock_k": "8", "mx_chunk": null, "mx_extra": null, "n1": null, "n2": {"c": false, "d": false, "mode": "0", "module_file": "<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/cascade_memory_fast.py", "requested": null, "w": false}, "peak": 0.0003, "pool": "het5", "read": "mem+win", "read_model": "mem+win", "ring": "1", "ring_model": -1, "route_mask": "0", "route_mask_effective": 0, "seed": 42, "seq": 4096, "source": "effective env at trainer startup, after mx_build.apply_arm_env", "steps": 27636, "tag": "A2I-4096", "tokens": 452788224, "total_params": 124498013, "warm_tokens": 1024000, "wd": 0.1, "win_da": "384", "wkmask": "1", "written_at": "2026-10-27 23:10:19"}
+[CALIBER] *** RING MISMATCH: MX_RING=1 but the model has ring=-1 ***
+[T0] 实例几何: dim=768 heads=12 HD=64 ffn_ratio=0.5 n_experts=5
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[F6-SNAP-CHK] dict=True ent存在=False shape=-
+[F6-SNAP-CHK] dict=True ent存在=False shape=-
+[F6-SNAP-CHK] dict=True ent存在=False shape=-
+[PREFLIGHT-CAUSALITY] arm=A2 pool=het5 T=4096 seed=42 draws=3 past_maxdiff=0.000000e+00 route_past_maxdiff=0.000000e+00 tol=0.0e+00 worst_at=(p=None,draw=None)  CLEAN (4.7s) [TOPK=3/mask]
+Device: cuda
+  GPU: NVIDIA GeForce RTX 4090  VRAM: 50.9GB
+[T0] 实例几何: dim=768 heads=12 HD=64 ffn_ratio=0.5 n_experts=5
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=<DATA_ROOT>/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[PROOF-DL] 第1次取数｜无扩增 input=(4, 4096)｜上一步尾部=None｜行号=(0, 3)
+[PEAK] step=1 alloc=5.63 reserved=35.77 peak=35.19 GiB
+  step     1/27636 | ce=9.785 | gini=0.439 | ipr=4.83(c=0.00/nc=4.83) | coll=    0(0.00%) | tau=0.100 | sigma=0.00227/0.00000 | g=[0.166, 0.207, 0.182, 0.187, 0.258] | tf=0.0791 | anti=0.00000 | ipr_pmin=4.409 | 2 st/s | lr=9.68e-06 [IGNITION]
+[PROOF-DL] 第2次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(4, 7)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[PROOF-DL] 第3次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(8, 11)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=283.0ms  backward=598.0ms  合计=881.0ms
+[PROOF-DL] 第100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(396, 399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=600.7ms  合计=885.9ms
+  [burn-in 100] total_prob=1.0909 delta=0.0909
+[SH] n=50  forward=285.0ms  backward=602.9ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=0.994 b_norm=0.4497 nseg=17
+[PROOF-DL] 第200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(796, 799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=604.2ms  合计=889.2ms
+[PEAK] step=200 alloc=6.00 reserved=44.18 peak=40.34 GiB
+  step   200/27636 | ce=6.452 | gini=0.489 | ipr=4.08(c=0.00/nc=4.08) | coll=    0(0.00%) | tau=0.100 | sigma=0.00000/0.00000 | g=[0.096, 0.235, 0.142, 0.159, 0.368] | tf=0.2369 | anti=0.00001 | ipr_pmin=2.123 | 2 st/s | lr=3.00e-04 [IGNITION]
+[LS] n=200  上一步=0.9021 s  均值=0.8971 s  min=0.7347  max=0.9260
+[SH] n=50  forward=285.1ms  backward=603.2ms  合计=888.3ms
+[PROOF-DL] 第300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(1196, 1199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.5ms  合计=887.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.000 b_norm=0.7955 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.000 b_norm=0.7955 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.000 b_norm=0.7955 nseg=17
+    [EVAL] step 306: CE=6.0882 PPL=440.63
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_00306.pt
+[SH] n=50  forward=285.0ms  backward=602.0ms  合计=887.0ms
+[PROOF-DL] 第400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(1596, 1599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=603.8ms  合计=889.0ms
+[PEAK] step=400 alloc=6.00 reserved=41.93 peak=40.34 GiB
+  step   400/27636 | ce=5.954 | gini=0.477 | ipr=4.28(c=0.00/nc=4.28) | coll=    0(0.00%) | tau=0.349 | sigma=0.00000/0.03154 | g=[0.065, 0.247, 0.12, 0.141, 0.427] | tf=0.3198 | anti=0.00004 | ipr_pmin=1.920 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8960 s  均值=0.8991 s  min=0.7964  max=0.9088
+[SH] n=50  forward=284.8ms  backward=603.0ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.007 b_norm=1.0304 nseg=17
+[PROOF-DL] 第500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(1996, 1999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=605.6ms  合计=890.4ms
+[SH] n=50  forward=284.9ms  backward=603.2ms  合计=888.1ms
+[PROOF-DL] 第600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(2396, 2399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=603.7ms  合计=888.4ms
+  step   600/27636 | ce=5.773 | gini=0.480 | ipr=4.26(c=0.00/nc=4.26) | coll=    0(0.00%) | tau=0.392 | sigma=0.00000/0.03342 | g=[0.068, 0.242, 0.115, 0.137, 0.437] | tf=0.3283 | anti=0.00003 | ipr_pmin=1.846 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9030 s  均值=0.8998 s  min=0.8901  max=0.9121
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.017 b_norm=1.2561 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.017 b_norm=1.2561 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.017 b_norm=1.2561 nseg=17
+    [EVAL] step 611: CE=5.6586 PPL=286.74
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_00611.pt
+[SH] n=50  forward=285.2ms  backward=599.8ms  合计=885.0ms
+[PROOF-DL] 第700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(2796, 2799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=604.4ms  合计=889.6ms
+[SH] n=50  forward=285.2ms  backward=603.2ms  合计=888.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.026 b_norm=1.4574 nseg=17
+[PROOF-DL] 第800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(3196, 3199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.7ms  合计=887.8ms
+  step   800/27636 | ce=5.822 | gini=0.468 | ipr=4.32(c=1.00/nc=4.32) | coll=    1(0.01%) | tau=0.400 | sigma=0.00000/0.03379 | g=[0.073, 0.237, 0.113, 0.136, 0.441] | tf=0.3301 | anti=0.00015 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8964 s  均值=0.8992 s  min=0.7938  max=0.9788
+[SH] n=50  forward=285.1ms  backward=604.9ms  合计=889.9ms
+[PROOF-DL] 第900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(3596, 3599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.9ms  合计=887.9ms
+[SH] n=50  forward=285.0ms  backward=604.1ms  合计=889.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.037 b_norm=1.7159 nseg=17
+[PROOF-DL] 第1000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(3996, 3999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=604.1ms  合计=889.1ms
+  step  1000/27636 | ce=5.751 | gini=0.466 | ipr=4.33(c=0.00/nc=4.33) | coll=    0(0.00%) | tau=0.408 | sigma=0.00000/0.03409 | g=[0.078, 0.231, 0.111, 0.135, 0.445] | tf=0.3315 | anti=0.00009 | ipr_pmin=1.555 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9047 s  均值=0.9004 s  min=0.8869  max=0.9745
+[SH] n=50  forward=285.0ms  backward=603.0ms  合计=888.0ms
+[PROOF-DL] 第1100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(4396, 4399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.8ms  合计=888.9ms
+[SH] n=50  forward=285.1ms  backward=602.3ms  合计=887.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.050 b_norm=1.9476 nseg=17
+[PROOF-DL] 第1200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(4796, 4799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=603.4ms  合计=888.7ms
+  step  1200/27636 | ce=5.277 | gini=0.479 | ipr=4.24(c=1.00/nc=4.25) | coll=    3(0.02%) | tau=0.415 | sigma=0.00000/0.03438 | g=[0.083, 0.225, 0.109, 0.134, 0.449] | tf=0.3329 | anti=0.00024 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8993 s  均值=0.8991 s  min=0.8886  max=0.9090
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.053 b_norm=2.0251 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.053 b_norm=2.0251 nseg=17
+    [EVAL] step 1221: CE=5.2412 PPL=188.89
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_01221.pt
+[SH] n=50  forward=285.7ms  backward=601.2ms  合计=887.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.056 b_norm=2.0588 nseg=17
+[PROOF-DL] 第1300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(5196, 5199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.3ms  合计=889.9ms
+[SH] n=50  forward=285.6ms  backward=602.3ms  合计=887.9ms
+[PROOF-DL] 第1400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(5596, 5599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.7ms  合计=890.1ms
+  step  1400/27636 | ce=5.132 | gini=0.472 | ipr=4.33(c=0.00/nc=4.33) | coll=    0(0.00%) | tau=0.420 | sigma=0.00000/0.03462 | g=[0.087, 0.219, 0.107, 0.135, 0.452] | tf=0.3341 | anti=0.00006 | ipr_pmin=1.858 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8979 s  均值=0.8998 s  min=0.8011  max=0.9093
+[SH] n=50  forward=285.4ms  backward=602.4ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.067 b_norm=2.2585 nseg=17
+[PROOF-DL] 第1500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(5996, 5999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.0ms  合计=888.7ms
+[SH] n=50  forward=285.1ms  backward=602.5ms  合计=887.6ms
+[PROOF-DL] 第1600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(6396, 6399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=601.7ms  合计=886.8ms
+  step  1600/27636 | ce=5.187 | gini=0.476 | ipr=4.29(c=1.00/nc=4.29) | coll=    1(0.01%) | tau=0.427 | sigma=0.00000/0.03489 | g=[0.091, 0.213, 0.106, 0.135, 0.455] | tf=0.3354 | anti=0.00007 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8914 s  均值=0.8992 s  min=0.8881  max=0.9740
+[SH] n=50  forward=285.4ms  backward=602.1ms  合计=887.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.079 b_norm=2.4308 nseg=17
+[PROOF-DL] 第1700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(6796, 6799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=603.1ms  合计=888.4ms
+[SH] n=50  forward=285.3ms  backward=604.2ms  合计=889.5ms
+[PROOF-DL] 第1800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(7196, 7199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=602.9ms  合计=888.3ms
+  step  1800/27636 | ce=4.923 | gini=0.475 | ipr=4.30(c=0.00/nc=4.30) | coll=    0(0.00%) | tau=0.429 | sigma=0.00000/0.03496 | g=[0.095, 0.207, 0.105, 0.136, 0.457] | tf=0.3357 | anti=0.00001 | ipr_pmin=1.989 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9004 s  均值=0.8995 s  min=0.8910  max=0.9109
+[SH] n=50  forward=285.7ms  backward=604.6ms  合计=890.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.091 b_norm=2.6016 nseg=17
+[PROOF-DL] 第1900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(7596, 7599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.4ms  合计=890.0ms
+[SH] n=50  forward=285.8ms  backward=604.3ms  合计=890.1ms
+[PROOF-DL] 第2000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(7996, 7999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.5ms  合计=889.2ms
+  step  2000/27636 | ce=4.947 | gini=0.475 | ipr=4.29(c=1.00/nc=4.29) | coll=    1(0.01%) | tau=0.433 | sigma=0.00000/0.03515 | g=[0.098, 0.201, 0.104, 0.138, 0.459] | tf=0.3367 | anti=0.00008 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8969 s  均值=0.9011 s  min=0.8902  max=0.9112
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.103 b_norm=2.6990 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.103 b_norm=2.6990 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.103 b_norm=2.6990 nseg=17
+    [EVAL] step 2002: CE=4.8861 PPL=132.44
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_02002.pt
+[SH] n=50  forward=286.1ms  backward=600.8ms  合计=886.8ms
+[PROOF-DL] 第2100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(8396, 8399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=604.5ms  合计=890.3ms
+[SH] n=50  forward=285.8ms  backward=604.5ms  合计=890.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.115 b_norm=2.7821 nseg=17
+[PROOF-DL] 第2200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(8796, 8799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=604.6ms  合计=890.5ms
+  step  2200/27636 | ce=5.098 | gini=0.470 | ipr=4.34(c=1.00/nc=4.34) | coll=    1(0.01%) | tau=0.437 | sigma=0.00000/0.03528 | g=[0.101, 0.196, 0.104, 0.139, 0.461] | tf=0.3373 | anti=0.00007 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9075 s  均值=0.9006 s  min=0.8001  max=0.9104
+[SH] n=50  forward=285.7ms  backward=604.4ms  合计=890.2ms
+[PROOF-DL] 第2300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(9196, 9199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.9ms  合计=890.3ms
+[SH] n=50  forward=285.4ms  backward=604.9ms  合计=890.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.126 b_norm=2.9127 nseg=17
+[PROOF-DL] 第2400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(9596, 9599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.3ms  合计=890.1ms
+  step  2400/27636 | ce=4.731 | gini=0.478 | ipr=4.23(c=0.00/nc=4.23) | coll=    0(0.00%) | tau=0.439 | sigma=0.00000/0.03540 | g=[0.103, 0.191, 0.104, 0.14, 0.463] | tf=0.3379 | anti=0.00005 | ipr_pmin=1.908 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8970 s  均值=0.9016 s  min=0.8893  max=0.9825
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.132 b_norm=2.9750 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.132 b_norm=2.9750 nseg=17
+    [EVAL] step 2442: CE=4.7061 PPL=110.62
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_02442.pt
+[SH] n=50  forward=285.8ms  backward=601.4ms  合计=887.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.133 b_norm=2.9809 nseg=17
+[PROOF-DL] 第2500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(9996, 9999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.9ms  合计=890.4ms
+[SH] n=50  forward=285.6ms  backward=603.5ms  合计=889.1ms
+[PROOF-DL] 第2600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(10396, 10399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.2ms  合计=888.6ms
+  step  2600/27636 | ce=4.562 | gini=0.476 | ipr=4.23(c=0.00/nc=4.23) | coll=    0(0.00%) | tau=0.444 | sigma=0.00000/0.03558 | g=[0.105, 0.185, 0.104, 0.142, 0.464] | tf=0.3388 | anti=0.00005 | ipr_pmin=1.894 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9046 s  均值=0.9001 s  min=0.7992  max=0.9103
+[SH] n=50  forward=285.5ms  backward=603.0ms  合计=888.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.144 b_norm=3.0754 nseg=17
+[PROOF-DL] 第2700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(10796, 10799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.4ms  合计=888.8ms
+[SH] n=50  forward=285.4ms  backward=602.9ms  合计=888.2ms
+[PROOF-DL] 第2800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(11196, 11199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.8ms  合计=890.1ms
+  step  2800/27636 | ce=4.604 | gini=0.478 | ipr=4.25(c=0.00/nc=4.25) | coll=    0(0.00%) | tau=0.448 | sigma=0.00000/0.03572 | g=[0.106, 0.18, 0.104, 0.144, 0.466] | tf=0.3395 | anti=0.00005 | ipr_pmin=1.862 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8990 s  均值=0.9006 s  min=0.8921  max=0.9881
+[SH] n=50  forward=285.6ms  backward=604.1ms  合计=889.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.157 b_norm=3.1625 nseg=17
+[PROOF-DL] 第2900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(11596, 11599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=294.7ms  backward=605.2ms  合计=899.9ms
+[SH] n=50  forward=285.1ms  backward=603.5ms  合计=888.6ms
+[PROOF-DL] 第3000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(11996, 11999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=601.7ms  合计=886.7ms
+  step  3000/27636 | ce=4.550 | gini=0.468 | ipr=4.35(c=0.00/nc=4.35) | coll=    0(0.00%) | tau=0.453 | sigma=0.00000/0.03592 | g=[0.108, 0.175, 0.104, 0.146, 0.467] | tf=0.3405 | anti=0.00000 | ipr_pmin=2.377 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8958 s  均值=0.9026 s  min=0.8889  max=1.3510
+[SH] n=50  forward=285.1ms  backward=602.5ms  合计=887.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.170 b_norm=3.2221 nseg=17
+[PROOF-DL] 第3100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(12396, 12399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=602.4ms  合计=887.5ms
+[SH] n=50  forward=285.7ms  backward=602.8ms  合计=888.5ms
+[PROOF-DL] 第3200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(12796, 12799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=602.9ms  合计=888.2ms
+  step  3200/27636 | ce=4.513 | gini=0.475 | ipr=4.24(c=0.00/nc=4.24) | coll=    0(0.00%) | tau=0.452 | sigma=0.00000/0.03590 | g=[0.109, 0.169, 0.106, 0.148, 0.468] | tf=0.3404 | anti=0.00001 | ipr_pmin=2.186 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8982 s  均值=0.8993 s  min=0.8889  max=0.9261
+[SH] n=50  forward=285.3ms  backward=602.7ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.182 b_norm=3.3040 nseg=17
+[PROOF-DL] 第3300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(13196, 13199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.6ms  合计=888.6ms
+[SH] n=50  forward=284.8ms  backward=602.8ms  合计=887.6ms
+[PROOF-DL] 第3400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(13596, 13599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.7ms  合计=889.6ms
+  step  3400/27636 | ce=4.643 | gini=0.474 | ipr=4.27(c=0.00/nc=4.27) | coll=    0(0.00%) | tau=0.459 | sigma=0.00000/0.03616 | g=[0.11, 0.165, 0.107, 0.149, 0.47] | tf=0.3417 | anti=0.00000 | ipr_pmin=2.171 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9033 s  均值=0.9001 s  min=0.8888  max=0.9847
+[SH] n=50  forward=284.6ms  backward=603.7ms  合计=888.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.193 b_norm=3.3668 nseg=17
+[PROOF-DL] 第3500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(13996, 13999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=601.6ms  合计=886.2ms
+[SH] n=50  forward=284.5ms  backward=601.5ms  合计=886.0ms
+[PROOF-DL] 第3600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(14396, 14399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=603.1ms  合计=887.7ms
+  step  3600/27636 | ce=4.537 | gini=0.475 | ipr=4.24(c=0.00/nc=4.24) | coll=    0(0.00%) | tau=0.463 | sigma=0.00000/0.03633 | g=[0.111, 0.16, 0.107, 0.151, 0.471] | tf=0.3426 | anti=0.00000 | ipr_pmin=2.353 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8962 s  均值=0.8983 s  min=0.8888  max=0.9068
+[SH] n=50  forward=284.4ms  backward=602.2ms  合计=886.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.205 b_norm=3.4430 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.205 b_norm=3.4479 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.205 b_norm=3.4479 nseg=17
+    [EVAL] step 3663: CE=4.4770 PPL=87.97
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_03663.pt
+[PROOF-DL] 第3700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(14796, 14799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=599.3ms  合计=884.8ms
+[SH] n=50  forward=285.8ms  backward=603.7ms  合计=889.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.211 b_norm=3.4781 nseg=17
+[PROOF-DL] 第3800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(15196, 15199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.4ms  合计=888.8ms
+  step  3800/27636 | ce=4.318 | gini=0.475 | ipr=4.28(c=0.00/nc=4.28) | coll=    0(0.00%) | tau=0.469 | sigma=0.00000/0.03655 | g=[0.111, 0.155, 0.108, 0.154, 0.472] | tf=0.3437 | anti=0.00008 | ipr_pmin=1.504 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9038 s  均值=0.8988 s  min=0.7967  max=0.9178
+[SH] n=50  forward=285.3ms  backward=604.5ms  合计=889.8ms
+[PROOF-DL] 第3900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(15596, 15599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.0ms  合计=888.8ms
+[SH] n=50  forward=285.9ms  backward=603.4ms  合计=889.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.223 b_norm=3.5380 nseg=17
+[PROOF-DL] 第4000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(15996, 15999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.0ms  合计=889.8ms
+  step  4000/27636 | ce=4.560 | gini=0.477 | ipr=4.20(c=0.00/nc=4.20) | coll=    0(0.00%) | tau=0.469 | sigma=0.00000/0.03657 | g=[0.112, 0.151, 0.109, 0.156, 0.472] | tf=0.3438 | anti=0.00000 | ipr_pmin=2.280 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9041 s  均值=0.9022 s  min=0.8919  max=1.0641
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.226 b_norm=3.5548 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.226 b_norm=3.5548 nseg=17
+    [EVAL] step 4004: CE=4.4519 PPL=85.79
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_04004.pt
+[SH] n=50  forward=285.1ms  backward=601.8ms  合计=886.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.229 b_norm=3.5723 nseg=17
+[PROOF-DL] 第4100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(16396, 16399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.6ms  合计=887.6ms
+[SH] n=50  forward=285.2ms  backward=604.7ms  合计=889.9ms
+[PROOF-DL] 第4200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(16796, 16799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=600.8ms  合计=885.8ms
+  step  4200/27636 | ce=4.414 | gini=0.479 | ipr=4.21(c=0.00/nc=4.21) | coll=    0(0.00%) | tau=0.472 | sigma=0.00000/0.03667 | g=[0.113, 0.146, 0.11, 0.157, 0.473] | tf=0.3443 | anti=0.00001 | ipr_pmin=2.121 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9002 s  均值=0.8987 s  min=0.7950  max=0.9214
+[SH] n=50  forward=285.0ms  backward=604.7ms  合计=889.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.240 b_norm=3.6395 nseg=17
+[PROOF-DL] 第4300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(17196, 17199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=604.0ms  合计=889.0ms
+[SH] n=50  forward=285.2ms  backward=603.3ms  合计=888.4ms
+[PROOF-DL] 第4400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(17596, 17599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=602.5ms  合计=887.8ms
+  step  4400/27636 | ce=4.274 | gini=0.477 | ipr=4.20(c=0.00/nc=4.20) | coll=    0(0.00%) | tau=0.475 | sigma=0.00000/0.03681 | g=[0.114, 0.143, 0.111, 0.159, 0.474] | tf=0.3450 | anti=0.00001 | ipr_pmin=2.020 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9030 s  均值=0.9002 s  min=0.8903  max=0.9818
+[SH] n=50  forward=284.9ms  backward=603.0ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.252 b_norm=3.6941 nseg=17
+[PROOF-DL] 第4500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(17996, 17999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=601.4ms  合计=886.4ms
+[SH] n=50  forward=285.2ms  backward=604.1ms  合计=889.3ms
+[PROOF-DL] 第4600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(18396, 18399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=601.9ms  合计=887.2ms
+  step  4600/27636 | ce=4.430 | gini=0.478 | ipr=4.23(c=0.00/nc=4.23) | coll=    0(0.00%) | tau=0.475 | sigma=0.00000/0.03680 | g=[0.115, 0.139, 0.112, 0.161, 0.474] | tf=0.3450 | anti=0.00000 | ipr_pmin=2.193 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9007 s  均值=0.8988 s  min=0.8870  max=0.9099
+[SH] n=50  forward=285.0ms  backward=602.8ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.261 b_norm=3.7431 nseg=17
+[PROOF-DL] 第4700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(18796, 18799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=601.9ms  合计=887.2ms
+[SH] n=50  forward=285.2ms  backward=605.0ms  合计=890.2ms
+[PROOF-DL] 第4800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(19196, 19199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.4ms  合计=890.0ms
+  step  4800/27636 | ce=4.376 | gini=0.480 | ipr=4.19(c=0.00/nc=4.19) | coll=    0(0.00%) | tau=0.479 | sigma=0.00000/0.03697 | g=[0.115, 0.135, 0.112, 0.163, 0.474] | tf=0.3459 | anti=0.00000 | ipr_pmin=2.405 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8960 s  均值=0.8999 s  min=0.8911  max=0.9073
+[SH] n=50  forward=285.5ms  backward=601.9ms  合计=887.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.273 b_norm=3.8048 nseg=17
+[PROOF-DL] 第4900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(19596, 19599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.4ms  合计=888.8ms
+[SH] n=50  forward=285.6ms  backward=604.1ms  合计=889.7ms
+[PROOF-DL] 第5000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(19996, 19999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.6ms  合计=890.1ms
+  step  5000/27636 | ce=4.536 | gini=0.480 | ipr=4.19(c=0.00/nc=4.19) | coll=    0(0.00%) | tau=0.482 | sigma=0.00000/0.03707 | g=[0.116, 0.132, 0.113, 0.164, 0.475] | tf=0.3464 | anti=0.00000 | ipr_pmin=2.320 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9030 s  均值=0.9005 s  min=0.8896  max=0.9807
+[SH] n=50  forward=285.5ms  backward=603.8ms  合计=889.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.284 b_norm=3.8812 nseg=17
+[PROOF-DL] 第5100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(20396, 20399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.5ms  合计=890.4ms
+[SH] n=50  forward=285.7ms  backward=604.2ms  合计=889.9ms
+[PROOF-DL] 第5200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(20796, 20799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.2ms  合计=889.8ms
+  step  5200/27636 | ce=4.316 | gini=0.480 | ipr=4.15(c=0.00/nc=4.15) | coll=    0(0.00%) | tau=0.485 | sigma=0.00000/0.03720 | g=[0.116, 0.129, 0.114, 0.166, 0.475] | tf=0.3470 | anti=0.00000 | ipr_pmin=2.282 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8979 s  均值=0.9010 s  min=0.8920  max=0.9117
+[SH] n=50  forward=285.5ms  backward=604.4ms  合计=890.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.296 b_norm=3.9578 nseg=17
+[PROOF-DL] 第5300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(21196, 21199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.2ms  合计=889.9ms
+[SH] n=50  forward=285.7ms  backward=604.0ms  合计=889.7ms
+[PROOF-DL] 第5400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(21596, 21599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=603.1ms  合计=888.8ms
+  step  5400/27636 | ce=4.097 | gini=0.485 | ipr=4.10(c=0.00/nc=4.10) | coll=    0(0.00%) | tau=0.486 | sigma=0.00000/0.03723 | g=[0.117, 0.127, 0.114, 0.168, 0.475] | tf=0.3472 | anti=0.00001 | ipr_pmin=2.134 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9046 s  均值=0.9007 s  min=0.8891  max=0.9154
+[SH] n=50  forward=285.4ms  backward=603.4ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.307 b_norm=4.0041 nseg=17
+[PROOF-DL] 第5500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(21996, 21999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.1ms  合计=888.5ms
+[SH] n=50  forward=285.2ms  backward=603.3ms  合计=888.5ms
+[PROOF-DL] 第5600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(22396, 22399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.2ms  合计=888.3ms
+  step  5600/27636 | ce=3.961 | gini=0.486 | ipr=4.13(c=0.00/nc=4.13) | coll=    0(0.00%) | tau=0.487 | sigma=0.00000/0.03726 | g=[0.117, 0.124, 0.115, 0.169, 0.475] | tf=0.3474 | anti=0.00000 | ipr_pmin=2.181 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8994 s  均值=0.9000 s  min=0.8885  max=0.9825
+[SH] n=50  forward=285.2ms  backward=602.7ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.320 b_norm=4.0667 nseg=17
+[PROOF-DL] 第5700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(22796, 22799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.6ms  合计=887.6ms
+[SH] n=50  forward=284.9ms  backward=603.6ms  合计=888.6ms
+[PROOF-DL] 第5800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(23196, 23199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.1ms  合计=888.5ms
+  step  5800/27636 | ce=4.442 | gini=0.484 | ipr=4.14(c=0.00/nc=4.14) | coll=    0(0.00%) | tau=0.490 | sigma=0.00000/0.03739 | g=[0.117, 0.122, 0.115, 0.171, 0.475] | tf=0.3480 | anti=0.00001 | ipr_pmin=2.137 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8996 s  均值=0.8993 s  min=0.8887  max=0.9105
+[SH] n=50  forward=285.3ms  backward=602.8ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.330 b_norm=4.1376 nseg=17
+[PROOF-DL] 第5900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(23596, 23599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=603.5ms  合计=888.3ms
+[SH] n=50  forward=285.3ms  backward=602.0ms  合计=887.2ms
+[PROOF-DL] 第6000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(23996, 23999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.7ms  合计=888.8ms
+  step  6000/27636 | ce=4.266 | gini=0.485 | ipr=4.10(c=0.00/nc=4.10) | coll=    0(0.00%) | tau=0.490 | sigma=0.00000/0.03738 | g=[0.117, 0.12, 0.116, 0.172, 0.475] | tf=0.3480 | anti=0.00001 | ipr_pmin=2.178 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8949 s  均值=0.8996 s  min=0.8894  max=0.9103
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.339 b_norm=4.1832 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.339 b_norm=4.1832 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.339 b_norm=4.1832 nseg=17
+    [EVAL] step 6006: CE=4.2808 PPL=72.30
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_06006.pt
+[SH] n=50  forward=286.1ms  backward=600.0ms  合计=886.1ms
+[PROOF-DL] 第6100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(24396, 24399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.2ms  合计=889.9ms
+[SH] n=50  forward=285.7ms  backward=604.3ms  合计=890.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.348 b_norm=4.2144 nseg=17
+[PROOF-DL] 第6200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(24796, 24799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=602.5ms  合计=888.5ms
+  step  6200/27636 | ce=4.264 | gini=0.488 | ipr=4.08(c=0.00/nc=4.08) | coll=    0(0.00%) | tau=0.492 | sigma=0.00000/0.03744 | g=[0.117, 0.118, 0.117, 0.173, 0.475] | tf=0.3483 | anti=0.00000 | ipr_pmin=2.235 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8951 s  均值=0.8998 s  min=0.7958  max=0.9108
+[SH] n=50  forward=285.6ms  backward=603.3ms  合计=888.9ms
+[PROOF-DL] 第6300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(25196, 25199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.0ms  合计=889.7ms
+[SH] n=50  forward=286.0ms  backward=603.0ms  合计=889.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.360 b_norm=4.2734 nseg=17
+[PROOF-DL] 第6400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(25596, 25599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.6ms  合计=889.4ms
+  step  6400/27636 | ce=4.214 | gini=0.483 | ipr=4.18(c=0.00/nc=4.18) | coll=    0(0.00%) | tau=0.494 | sigma=0.00000/0.03754 | g=[0.117, 0.116, 0.117, 0.174, 0.476] | tf=0.3488 | anti=0.00002 | ipr_pmin=2.052 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9017 s  均值=0.9010 s  min=0.8919  max=0.9962
+[SH] n=50  forward=285.8ms  backward=603.1ms  合计=888.9ms
+[PROOF-DL] 第6500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(25996, 25999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.7ms  合计=889.6ms
+[SH] n=50  forward=285.9ms  backward=603.6ms  合计=889.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.369 b_norm=4.3222 nseg=17
+[PROOF-DL] 第6600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(26396, 26399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.9ms  合计=889.6ms
+  step  6600/27636 | ce=4.117 | gini=0.484 | ipr=4.15(c=0.00/nc=4.15) | coll=    0(0.00%) | tau=0.496 | sigma=0.00000/0.03759 | g=[0.117, 0.115, 0.117, 0.175, 0.476] | tf=0.3491 | anti=0.00000 | ipr_pmin=2.257 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8972 s  均值=0.9009 s  min=0.8908  max=0.9111
+[SH] n=50  forward=285.8ms  backward=603.3ms  合计=889.1ms
+[PROOF-DL] 第6700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(26796, 26799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.3ms  合计=889.2ms
+[SH] n=50  forward=285.8ms  backward=603.4ms  合计=889.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.380 b_norm=4.3680 nseg=17
+[PROOF-DL] 第6800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(27196, 27199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=602.6ms  合计=888.3ms
+  step  6800/27636 | ce=4.112 | gini=0.493 | ipr=4.05(c=0.00/nc=4.05) | coll=    0(0.00%) | tau=0.495 | sigma=0.00000/0.03756 | g=[0.117, 0.113, 0.118, 0.176, 0.475] | tf=0.3490 | anti=0.00000 | ipr_pmin=2.196 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8971 s  均值=0.9007 s  min=0.8890  max=0.9108
+[SH] n=50  forward=285.6ms  backward=602.9ms  合计=888.6ms
+[PROOF-DL] 第6900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(27596, 27599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.9ms  合计=889.4ms
+[SH] n=50  forward=285.6ms  backward=602.1ms  合计=887.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.391 b_norm=4.4199 nseg=17
+[PROOF-DL] 第7000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(27996, 27999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=601.8ms  合计=887.3ms
+  step  7000/27636 | ce=4.289 | gini=0.487 | ipr=4.10(c=0.00/nc=4.10) | coll=    0(0.00%) | tau=0.497 | sigma=0.00000/0.03764 | g=[0.117, 0.112, 0.119, 0.177, 0.475] | tf=0.3494 | anti=0.00000 | ipr_pmin=2.372 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9035 s  均值=0.9002 s  min=0.8894  max=0.9975
+[SH] n=50  forward=285.5ms  backward=602.4ms  合计=887.9ms
+[PROOF-DL] 第7100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(28396, 28399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.1ms  合计=888.6ms
+[SH] n=50  forward=285.7ms  backward=603.7ms  合计=889.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.405 b_norm=4.4711 nseg=17
+[PROOF-DL] 第7200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(28796, 28799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=602.4ms  合计=888.0ms
+  step  7200/27636 | ce=4.082 | gini=0.491 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.497 | sigma=0.00000/0.03765 | g=[0.117, 0.111, 0.119, 0.178, 0.475] | tf=0.3494 | anti=0.00003 | ipr_pmin=2.014 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8969 s  均值=0.9003 s  min=0.8914  max=0.9126
+[SH] n=50  forward=285.4ms  backward=602.7ms  合计=888.1ms
+[PROOF-DL] 第7300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(29196, 29199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.4ms  合计=888.5ms
+[SH] n=50  forward=285.2ms  backward=602.7ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.415 b_norm=4.5290 nseg=17
+[PROOF-DL] 第7400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(29596, 29599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=599.2ms  合计=884.0ms
+  step  7400/27636 | ce=3.822 | gini=0.487 | ipr=4.07(c=0.00/nc=4.07) | coll=    0(0.00%) | tau=0.499 | sigma=0.00000/0.03772 | g=[0.116, 0.11, 0.119, 0.179, 0.475] | tf=0.3498 | anti=0.00000 | ipr_pmin=2.348 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8947 s  均值=0.8984 s  min=0.8877  max=0.9109
+[SH] n=50  forward=285.1ms  backward=601.0ms  合计=886.2ms
+[PROOF-DL] 第7500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(29996, 29999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.6ms  合计=889.1ms
+[SH] n=50  forward=285.1ms  backward=603.0ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.425 b_norm=4.5923 nseg=17
+[PROOF-DL] 第7600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(30396, 30399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.3ms  合计=888.8ms
+  step  7600/27636 | ce=4.024 | gini=0.491 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.500 | sigma=0.00000/0.03777 | g=[0.116, 0.109, 0.12, 0.18, 0.475] | tf=0.3501 | anti=0.00001 | ipr_pmin=2.084 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9036 s  均值=0.8996 s  min=0.8885  max=0.9154
+[SH] n=50  forward=285.5ms  backward=603.0ms  合计=888.5ms
+[PROOF-DL] 第7700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(30796, 30799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=602.8ms  合计=888.4ms
+[SH] n=50  forward=285.7ms  backward=603.4ms  合计=889.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.438 b_norm=4.6454 nseg=17
+[PROOF-DL] 第7800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(31196, 31199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=603.7ms  合计=889.4ms
+  step  7800/27636 | ce=3.950 | gini=0.483 | ipr=4.18(c=0.00/nc=4.18) | coll=    0(0.00%) | tau=0.500 | sigma=0.00000/0.03777 | g=[0.116, 0.108, 0.12, 0.18, 0.475] | tf=0.3501 | anti=0.00000 | ipr_pmin=2.307 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9008 s  均值=0.9009 s  min=0.8916  max=1.0035
+[SH] n=50  forward=286.4ms  backward=603.5ms  合计=889.9ms
+[PROOF-DL] 第7900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(31596, 31599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.0ms  合计=888.8ms
+[SH] n=50  forward=285.8ms  backward=602.4ms  合计=888.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.450 b_norm=4.7287 nseg=17
+[PROOF-DL] 第8000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(31996, 31999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.1ms  backward=603.4ms  合计=889.5ms
+  step  8000/27636 | ce=4.180 | gini=0.487 | ipr=4.07(c=0.00/nc=4.07) | coll=    0(0.00%) | tau=0.501 | sigma=0.00000/0.03781 | g=[0.116, 0.107, 0.12, 0.181, 0.475] | tf=0.3503 | anti=0.00002 | ipr_pmin=2.018 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9017 s  均值=0.9007 s  min=0.8927  max=0.9258
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.454 b_norm=4.7434 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.454 b_norm=4.7434 nseg=17
+    [EVAL] step 8008: CE=4.1753 PPL=65.06
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_08008.pt
+[SH] n=50  forward=285.7ms  backward=600.4ms  合计=886.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.457 b_norm=4.7518 nseg=17
+[PROOF-DL] 第8100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(32396, 32399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=292.4ms  backward=604.6ms  合计=897.0ms
+[SH] n=50  forward=285.1ms  backward=604.1ms  合计=889.2ms
+[PROOF-DL] 第8200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(32796, 32799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=602.5ms  合计=887.4ms
+  step  8200/27636 | ce=3.922 | gini=0.491 | ipr=4.05(c=0.00/nc=4.05) | coll=    0(0.00%) | tau=0.502 | sigma=0.00000/0.03784 | g=[0.116, 0.106, 0.12, 0.182, 0.475] | tf=0.3504 | anti=0.00000 | ipr_pmin=2.255 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8925 s  均值=0.9004 s  min=0.7993  max=1.2481
+[SH] n=50  forward=284.8ms  backward=604.3ms  合计=889.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.471 b_norm=4.8220 nseg=17
+[PROOF-DL] 第8300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(33196, 33199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=601.7ms  合计=886.5ms
+[SH] n=50  forward=284.9ms  backward=603.2ms  合计=888.1ms
+[PROOF-DL] 第8400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(33596, 33599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=603.2ms  合计=887.8ms
+  step  8400/27636 | ce=3.447 | gini=0.489 | ipr=4.11(c=0.00/nc=4.11) | coll=    0(0.00%) | tau=0.503 | sigma=0.00000/0.03789 | g=[0.116, 0.105, 0.12, 0.183, 0.475] | tf=0.3507 | anti=0.00000 | ipr_pmin=2.256 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9042 s  均值=0.8984 s  min=0.8887  max=0.9863
+[SH] n=50  forward=284.8ms  backward=603.5ms  合计=888.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.480 b_norm=4.8924 nseg=17
+[PROOF-DL] 第8500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(33996, 33999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=602.3ms  合计=887.0ms
+[SH] n=50  forward=284.8ms  backward=604.8ms  合计=889.6ms
+[PROOF-DL] 第8600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(34396, 34399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=605.3ms  合计=890.0ms
+  step  8600/27636 | ce=4.083 | gini=0.490 | ipr=4.09(c=0.00/nc=4.09) | coll=    0(0.00%) | tau=0.504 | sigma=0.00000/0.03792 | g=[0.116, 0.105, 0.121, 0.184, 0.475] | tf=0.3509 | anti=0.00002 | ipr_pmin=1.937 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8922 s  均值=0.8990 s  min=0.8887  max=0.9084
+[SH] n=50  forward=284.6ms  backward=603.7ms  合计=888.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.491 b_norm=4.9619 nseg=17
+[PROOF-DL] 第8700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(34796, 34799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.5ms  backward=603.3ms  合计=887.8ms
+[SH] n=50  forward=284.5ms  backward=603.8ms  合计=888.3ms
+[PROOF-DL] 第8800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(35196, 35199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=603.2ms  合计=887.5ms
+  step  8800/27636 | ce=4.025 | gini=0.492 | ipr=4.06(c=0.00/nc=4.06) | coll=    0(0.00%) | tau=0.506 | sigma=0.00000/0.03798 | g=[0.116, 0.104, 0.121, 0.185, 0.475] | tf=0.3512 | anti=0.00000 | ipr_pmin=2.276 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8994 s  均值=0.8980 s  min=0.8879  max=0.9085
+[SH] n=50  forward=284.5ms  backward=604.6ms  合计=889.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.505 b_norm=5.0381 nseg=17
+[PROOF-DL] 第8900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(35596, 35599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=602.6ms  合计=887.4ms
+[SH] n=50  forward=284.7ms  backward=600.3ms  合计=885.0ms
+[PROOF-DL] 第9000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(35996, 35999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=602.8ms  合计=887.5ms
+  step  9000/27636 | ce=4.009 | gini=0.491 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.507 | sigma=0.00000/0.03804 | g=[0.115, 0.104, 0.121, 0.185, 0.475] | tf=0.3515 | anti=0.00003 | ipr_pmin=1.830 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8911 s  均值=0.8981 s  min=0.8827  max=0.9899
+[SH] n=50  forward=284.6ms  backward=601.9ms  合计=886.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.519 b_norm=5.1116 nseg=17
+[PROOF-DL] 第9100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(36396, 36399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=602.2ms  合计=886.9ms
+[SH] n=50  forward=284.9ms  backward=602.3ms  合计=887.1ms
+[PROOF-DL] 第9200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(36796, 36799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=605.6ms  合计=890.7ms
+  step  9200/27636 | ce=3.994 | gini=0.496 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.508 | sigma=0.00000/0.03807 | g=[0.115, 0.103, 0.121, 0.186, 0.475] | tf=0.3517 | anti=0.00000 | ipr_pmin=2.195 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9071 s  均值=0.8978 s  min=0.8871  max=0.9097
+[SH] n=50  forward=285.2ms  backward=605.4ms  合计=890.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.532 b_norm=5.1834 nseg=17
+[PROOF-DL] 第9300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(37196, 37199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=603.4ms  合计=888.7ms
+[SH] n=50  forward=285.3ms  backward=605.0ms  合计=890.3ms
+[PROOF-DL] 第9400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(37596, 37599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.8ms  合计=890.2ms
+  step  9400/27636 | ce=3.901 | gini=0.495 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.506 | sigma=0.00000/0.03800 | g=[0.115, 0.103, 0.121, 0.187, 0.475] | tf=0.3513 | anti=0.00004 | ipr_pmin=2.054 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9135 s  均值=0.9000 s  min=0.8896  max=0.9135
+[SH] n=50  forward=285.5ms  backward=605.9ms  合计=891.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.543 b_norm=5.2212 nseg=17
+[PROOF-DL] 第9500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(37996, 37999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=602.9ms  合计=888.2ms
+[SH] n=50  forward=285.5ms  backward=603.3ms  合计=888.8ms
+[PROOF-DL] 第9600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(38396, 38399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=604.7ms  合计=889.9ms
+  step  9600/27636 | ce=4.224 | gini=0.490 | ipr=4.06(c=0.00/nc=4.06) | coll=    0(0.00%) | tau=0.506 | sigma=0.00000/0.03799 | g=[0.115, 0.102, 0.121, 0.187, 0.475] | tf=0.3512 | anti=0.00001 | ipr_pmin=2.150 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9052 s  均值=0.8998 s  min=0.8900  max=0.9123
+[SH] n=50  forward=285.3ms  backward=606.4ms  合计=891.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.552 b_norm=5.2837 nseg=17
+[PROOF-DL] 第9700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(38796, 38799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.2ms  合计=889.6ms
+[SH] n=50  forward=285.3ms  backward=605.1ms  合计=890.4ms
+[PROOF-DL] 第9800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(39196, 39199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=606.3ms  合计=891.5ms
+[PEAK] step=9800 alloc=6.00 reserved=44.84 peak=40.36 GiB
+  step  9800/27636 | ce=4.193 | gini=0.497 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.506 | sigma=0.00000/0.03799 | g=[0.115, 0.102, 0.121, 0.188, 0.475] | tf=0.3512 | anti=0.00003 | ipr_pmin=1.949 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9018 s  均值=0.9014 s  min=0.8915  max=0.9893
+[SH] n=50  forward=285.0ms  backward=606.7ms  合计=891.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.563 b_norm=5.3529 nseg=17
+[PROOF-DL] 第9900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(39596, 39599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=606.6ms  合计=891.7ms
+[SH] n=50  forward=284.7ms  backward=605.4ms  合计=890.1ms
+[PROOF-DL] 第10000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(39996, 39999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.5ms  backward=604.1ms  合计=888.6ms
+  step 10000/27636 | ce=4.016 | gini=0.494 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.509 | sigma=0.00000/0.03809 | g=[0.115, 0.101, 0.121, 0.188, 0.475] | tf=0.3518 | anti=0.00001 | ipr_pmin=2.128 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8966 s  均值=0.9007 s  min=0.8882  max=0.9130
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.571 b_norm=5.4187 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.571 b_norm=5.4187 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.571 b_norm=5.4187 nseg=17
+    [EVAL] step 10010: CE=4.1107 PPL=60.99
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_10010.pt
+[SH] n=50  forward=284.7ms  backward=600.5ms  合计=885.2ms
+[PROOF-DL] 第10100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(40396, 40399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=603.7ms  合计=888.3ms
+[SH] n=50  forward=284.6ms  backward=605.9ms  合计=890.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.580 b_norm=5.4665 nseg=17
+[PROOF-DL] 第10200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(40796, 40799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.5ms  backward=601.6ms  合计=886.1ms
+  step 10200/27636 | ce=4.122 | gini=0.497 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.509 | sigma=0.00000/0.03810 | g=[0.114, 0.101, 0.121, 0.189, 0.475] | tf=0.3518 | anti=0.00001 | ipr_pmin=2.146 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9013 s  均值=0.8976 s  min=0.7950  max=0.9100
+[SH] n=50  forward=284.6ms  backward=605.4ms  合计=890.1ms
+[PROOF-DL] 第10300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(41196, 41199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=601.2ms  合计=885.5ms
+[SH] n=50  forward=284.8ms  backward=605.1ms  合计=889.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.593 b_norm=5.5446 nseg=17
+[PROOF-DL] 第10400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(41596, 41599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=602.2ms  合计=886.9ms
+  step 10400/27636 | ce=3.960 | gini=0.497 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.509 | sigma=0.00000/0.03811 | g=[0.114, 0.101, 0.121, 0.189, 0.475] | tf=0.3519 | anti=0.00001 | ipr_pmin=2.145 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8935 s  均值=0.8989 s  min=0.8870  max=0.9884
+[SH] n=50  forward=284.8ms  backward=602.7ms  合计=887.5ms
+[PROOF-DL] 第10500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(41996, 41999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=602.5ms  合计=887.3ms
+[SH] n=50  forward=284.5ms  backward=604.3ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.604 b_norm=5.6020 nseg=17
+[PROOF-DL] 第10600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(42396, 42399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=605.1ms  合计=889.4ms
+  step 10600/27636 | ce=4.081 | gini=0.494 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.512 | sigma=0.00000/0.03821 | g=[0.113, 0.101, 0.121, 0.19, 0.475] | tf=0.3524 | anti=0.00000 | ipr_pmin=2.214 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8949 s  均值=0.8985 s  min=0.8877  max=0.9581
+[SH] n=50  forward=285.0ms  backward=604.4ms  合计=889.5ms
+[PROOF-DL] 第10700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(42796, 42799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=602.2ms  合计=887.5ms
+[SH] n=50  forward=285.3ms  backward=603.7ms  合计=889.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.616 b_norm=5.6693 nseg=17
+[PROOF-DL] 第10800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(43196, 43199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.2ms  合计=889.6ms
+  step 10800/27636 | ce=4.021 | gini=0.491 | ipr=4.05(c=0.00/nc=4.05) | coll=    0(0.00%) | tau=0.513 | sigma=0.00000/0.03825 | g=[0.113, 0.1, 0.121, 0.191, 0.475] | tf=0.3526 | anti=0.00000 | ipr_pmin=2.346 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9045 s  均值=0.8992 s  min=0.8895  max=0.9085
+[SH] n=50  forward=285.3ms  backward=604.3ms  合计=889.6ms
+[PROOF-DL] 第10900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(43596, 43599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=605.2ms  合计=890.9ms
+[SH] n=50  forward=285.4ms  backward=604.0ms  合计=889.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.631 b_norm=5.7380 nseg=17
+[PROOF-DL] 第11000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(43996, 43999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=606.5ms  合计=891.8ms
+  step 11000/27636 | ce=3.865 | gini=0.493 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.512 | sigma=0.00000/0.03822 | g=[0.113, 0.1, 0.121, 0.192, 0.475] | tf=0.3525 | anti=0.00000 | ipr_pmin=2.240 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9018 s  均值=0.9008 s  min=0.8904  max=0.9125
+[SH] n=50  forward=285.4ms  backward=604.3ms  合计=889.7ms
+[PROOF-DL] 第11100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(44396, 44399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=605.1ms  合计=890.6ms
+[SH] n=50  forward=285.4ms  backward=603.4ms  合计=888.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.641 b_norm=5.8017 nseg=17
+[PROOF-DL] 第11200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(44796, 44799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.4ms  合计=890.0ms
+  step 11200/27636 | ce=4.321 | gini=0.491 | ipr=4.06(c=0.00/nc=4.06) | coll=    0(0.00%) | tau=0.513 | sigma=0.00000/0.03825 | g=[0.113, 0.1, 0.121, 0.192, 0.475] | tf=0.3526 | anti=0.00000 | ipr_pmin=2.295 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9026 s  均值=0.9004 s  min=0.8876  max=0.9967
+[SH] n=50  forward=285.6ms  backward=603.0ms  合计=888.6ms
+[PROOF-DL] 第11300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(45196, 45199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=605.1ms  合计=890.4ms
+[SH] n=50  forward=285.0ms  backward=603.1ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.654 b_norm=5.8698 nseg=17
+[PROOF-DL] 第11400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(45596, 45599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=604.3ms  合计=889.2ms
+  step 11400/27636 | ce=3.958 | gini=0.497 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.512 | sigma=0.00000/0.03823 | g=[0.113, 0.099, 0.121, 0.193, 0.474] | tf=0.3525 | anti=0.00001 | ipr_pmin=2.155 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8998 s  均值=0.8995 s  min=0.8899  max=0.9527
+[SH] n=50  forward=284.9ms  backward=602.1ms  合计=887.0ms
+[PROOF-DL] 第11500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(45996, 45999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.5ms  backward=603.4ms  合计=887.9ms
+[SH] n=50  forward=284.6ms  backward=603.6ms  合计=888.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.664 b_norm=5.9228 nseg=17
+[PROOF-DL] 第11600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(46396, 46399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=604.0ms  合计=888.8ms
+  step 11600/27636 | ce=3.807 | gini=0.497 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.512 | sigma=0.00000/0.03820 | g=[0.113, 0.099, 0.121, 0.193, 0.474] | tf=0.3524 | anti=0.00000 | ipr_pmin=2.342 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9053 s  均值=0.8981 s  min=0.8873  max=0.9095
+[SH] n=50  forward=284.5ms  backward=604.5ms  合计=889.0ms
+[PROOF-DL] 第11700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(46796, 46799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=604.0ms  合计=888.6ms
+[SH] n=50  forward=284.6ms  backward=601.9ms  合计=886.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.673 b_norm=6.0008 nseg=17
+[PROOF-DL] 第11800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(47196, 47199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=602.4ms  合计=887.0ms
+  step 11800/27636 | ce=3.780 | gini=0.502 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.515 | sigma=0.00000/0.03831 | g=[0.112, 0.099, 0.12, 0.194, 0.475] | tf=0.3529 | anti=0.00002 | ipr_pmin=2.121 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9015 s  均值=0.8983 s  min=0.8849  max=0.9841
+[SH] n=50  forward=284.3ms  backward=604.1ms  合计=888.4ms
+[PROOF-DL] 第11900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(47596, 47599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=603.2ms  合计=887.6ms
+[SH] n=50  forward=284.2ms  backward=603.2ms  合计=887.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.685 b_norm=6.0626 nseg=17
+[PROOF-DL] 第12000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(47996, 47999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=603.5ms  合计=888.0ms
+  step 12000/27636 | ce=4.088 | gini=0.494 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.515 | sigma=0.00000/0.03833 | g=[0.112, 0.099, 0.12, 0.194, 0.475] | tf=0.3531 | anti=0.00001 | ipr_pmin=2.158 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8980 s  均值=0.8979 s  min=0.8869  max=0.9095
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.688 b_norm=6.0869 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.688 b_norm=6.0869 nseg=17
+    [EVAL] step 12012: CE=4.0562 PPL=57.75
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_12012.pt
+[SH] n=50  forward=285.0ms  backward=599.8ms  合计=884.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.689 b_norm=6.0992 nseg=17
+[PROOF-DL] 第12100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(48396, 48399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=607.0ms  合计=892.0ms
+[SH] n=50  forward=284.8ms  backward=607.2ms  合计=892.0ms
+[PROOF-DL] 第12200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(48796, 48799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.6ms  backward=604.2ms  合计=888.8ms
+  step 12200/27636 | ce=3.815 | gini=0.498 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.515 | sigma=0.00000/0.03831 | g=[0.112, 0.099, 0.12, 0.195, 0.474] | tf=0.3530 | anti=0.00000 | ipr_pmin=2.171 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9020 s  均值=0.8995 s  min=0.7974  max=0.9084
+[SH] n=50  forward=285.0ms  backward=604.3ms  合计=889.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.699 b_norm=6.1691 nseg=17
+[PROOF-DL] 第12300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(49196, 49199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=601.4ms  合计=886.1ms
+[SH] n=50  forward=284.7ms  backward=599.9ms  合计=884.6ms
+[PROOF-DL] 第12400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(49596, 49599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.8ms  backward=604.1ms  合计=889.0ms
+  step 12400/27636 | ce=3.948 | gini=0.502 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.513 | sigma=0.00000/0.03824 | g=[0.111, 0.099, 0.12, 0.195, 0.474] | tf=0.3526 | anti=0.00000 | ipr_pmin=2.214 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8902 s  均值=0.8978 s  min=0.8843  max=0.9920
+[SH] n=50  forward=284.5ms  backward=600.7ms  合计=885.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.708 b_norm=6.2581 nseg=17
+[PROOF-DL] 第12500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(49996, 49999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=601.9ms  合计=886.3ms
+[SH] n=50  forward=284.4ms  backward=603.7ms  合计=888.1ms
+[PROOF-DL] 第12600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(50396, 50399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.7ms  合计=887.6ms
+  step 12600/27636 | ce=3.988 | gini=0.501 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.515 | sigma=0.00000/0.03832 | g=[0.111, 0.098, 0.12, 0.196, 0.474] | tf=0.3530 | anti=0.00003 | ipr_pmin=2.028 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8967 s  均值=0.8970 s  min=0.8857  max=0.9085
+[SH] n=50  forward=285.0ms  backward=603.6ms  合计=888.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.719 b_norm=6.3311 nseg=17
+[PROOF-DL] 第12700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(50796, 50799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.9ms  合计=888.9ms
+[SH] n=50  forward=285.1ms  backward=603.9ms  合计=889.0ms
+[PROOF-DL] 第12800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(51196, 51199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.0ms  合计=888.0ms
+  step 12800/27636 | ce=3.971 | gini=0.491 | ipr=4.10(c=0.00/nc=4.10) | coll=    0(0.00%) | tau=0.516 | sigma=0.00000/0.03835 | g=[0.111, 0.098, 0.12, 0.196, 0.474] | tf=0.3532 | anti=0.00000 | ipr_pmin=2.405 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9029 s  均值=0.8987 s  min=0.8864  max=0.9063
+[SH] n=50  forward=285.1ms  backward=603.6ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.732 b_norm=6.4101 nseg=17
+[PROOF-DL] 第12900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(51596, 51599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.9ms  合计=889.0ms
+[SH] n=50  forward=285.2ms  backward=606.0ms  合计=891.2ms
+[PROOF-DL] 第13000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(51996, 51999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=604.1ms  合计=889.2ms
+  step 13000/27636 | ce=3.896 | gini=0.500 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.516 | sigma=0.00000/0.03836 | g=[0.111, 0.098, 0.12, 0.197, 0.474] | tf=0.3532 | anti=0.00000 | ipr_pmin=2.274 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9046 s  均值=0.8997 s  min=0.8906  max=0.9089
+[SH] n=50  forward=285.2ms  backward=603.4ms  合计=888.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.741 b_norm=6.4937 nseg=17
+[PROOF-DL] 第13100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(52396, 52399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=604.1ms  合计=889.2ms
+[SH] n=50  forward=285.3ms  backward=603.6ms  合计=888.9ms
+[PROOF-DL] 第13200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(52796, 52799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=605.1ms  合计=890.0ms
+  step 13200/27636 | ce=3.825 | gini=0.498 | ipr=4.00(c=0.00/nc=4.00) | coll=    0(0.00%) | tau=0.516 | sigma=0.00000/0.03837 | g=[0.111, 0.098, 0.12, 0.198, 0.474] | tf=0.3533 | anti=0.00000 | ipr_pmin=2.282 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9014 s  均值=0.8998 s  min=0.8879  max=0.9935
+[SH] n=50  forward=284.7ms  backward=604.0ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.750 b_norm=6.5747 nseg=17
+[PROOF-DL] 第13300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(53196, 53199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=602.8ms  合计=887.6ms
+[SH] n=50  forward=284.9ms  backward=606.3ms  合计=891.2ms
+[PROOF-DL] 第13400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(53596, 53599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.7ms  backward=606.2ms  合计=891.0ms
+  step 13400/27636 | ce=4.156 | gini=0.497 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.517 | sigma=0.00000/0.03839 | g=[0.111, 0.098, 0.12, 0.198, 0.474] | tf=0.3534 | anti=0.00000 | ipr_pmin=2.399 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8967 s  均值=0.8997 s  min=0.8894  max=0.9085
+[SH] n=50  forward=284.6ms  backward=603.2ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.760 b_norm=6.6680 nseg=17
+[PROOF-DL] 第13500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(53996, 53999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=602.6ms  合计=886.8ms
+[SH] n=50  forward=284.7ms  backward=603.6ms  合计=888.2ms
+[PROOF-DL] 第13600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(54396, 54399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=603.5ms  合计=887.9ms
+  step 13600/27636 | ce=4.308 | gini=0.496 | ipr=4.03(c=0.00/nc=4.03) | coll=    0(0.00%) | tau=0.518 | sigma=0.00000/0.03844 | g=[0.111, 0.097, 0.119, 0.199, 0.474] | tf=0.3537 | anti=0.00000 | ipr_pmin=2.207 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9015 s  均值=0.8977 s  min=0.8882  max=0.9101
+[SH] n=50  forward=284.2ms  backward=603.5ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.770 b_norm=6.7498 nseg=17
+[PROOF-DL] 第13700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(54796, 54799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=603.3ms  合计=887.6ms
+[SH] n=50  forward=283.9ms  backward=602.4ms  合计=886.3ms
+[PROOF-DL] 第13800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(55196, 55199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.2ms  backward=602.4ms  合计=886.6ms
+  step 13800/27636 | ce=3.683 | gini=0.500 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.518 | sigma=0.00000/0.03842 | g=[0.11, 0.097, 0.119, 0.199, 0.474] | tf=0.3535 | anti=0.00000 | ipr_pmin=2.174 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8949 s  均值=0.8976 s  min=0.8863  max=1.0016
+[SH] n=50  forward=283.9ms  backward=602.3ms  合计=886.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.785 b_norm=6.8572 nseg=17
+[PROOF-DL] 第13900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(55596, 55599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=283.9ms  backward=602.1ms  合计=886.1ms
+[SH] n=50  forward=284.5ms  backward=603.4ms  合计=887.9ms
+[PROOF-DL] 第14000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(55996, 55999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=601.7ms  合计=886.1ms
+  step 14000/27636 | ce=4.082 | gini=0.498 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.520 | sigma=0.00000/0.03850 | g=[0.11, 0.097, 0.119, 0.2, 0.474] | tf=0.3540 | anti=0.00002 | ipr_pmin=2.042 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8949 s  均值=0.8968 s  min=0.8870  max=0.9063
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.795 b_norm=6.9268 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.795 b_norm=6.9268 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.795 b_norm=6.9268 nseg=17
+    [EVAL] step 14014: CE=4.0026 PPL=54.74
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_14014.pt
+[SH] n=50  forward=285.5ms  backward=601.0ms  合计=886.5ms
+[PROOF-DL] 第14100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(56396, 56399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=605.4ms  合计=891.2ms
+[SH] n=50  forward=285.6ms  backward=604.4ms  合计=890.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.805 b_norm=7.0021 nseg=17
+[PROOF-DL] 第14200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(56796, 56799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.3ms  合计=889.8ms
+  step 14200/27636 | ce=4.154 | gini=0.492 | ipr=4.03(c=0.00/nc=4.03) | coll=    0(0.00%) | tau=0.520 | sigma=0.00000/0.03849 | g=[0.11, 0.097, 0.119, 0.201, 0.474] | tf=0.3539 | anti=0.00000 | ipr_pmin=2.344 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8915 s  均值=0.8995 s  min=0.8008  max=0.9115
+[SH] n=50  forward=285.9ms  backward=604.7ms  合计=890.6ms
+[PROOF-DL] 第14300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(57196, 57199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.1ms  合计=889.6ms
+[SH] n=50  forward=285.6ms  backward=606.2ms  合计=891.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.814 b_norm=7.0673 nseg=17
+[PROOF-DL] 第14400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(57596, 57599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=604.0ms  合计=890.1ms
+  step 14400/27636 | ce=4.038 | gini=0.499 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.518 | sigma=0.00000/0.03845 | g=[0.109, 0.097, 0.119, 0.201, 0.473] | tf=0.3537 | anti=0.00000 | ipr_pmin=2.287 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8988 s  均值=0.9012 s  min=0.8909  max=0.9915
+[SH] n=50  forward=285.7ms  backward=604.2ms  合计=889.9ms
+[PROOF-DL] 第14500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(57996, 57999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=603.5ms  合计=889.3ms
+[SH] n=50  forward=285.9ms  backward=604.6ms  合计=890.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.825 b_norm=7.1490 nseg=17
+[PROOF-DL] 第14600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(58396, 58399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.2ms  合计=889.0ms
+  step 14600/27636 | ce=4.133 | gini=0.498 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.520 | sigma=0.00000/0.03851 | g=[0.109, 0.097, 0.118, 0.202, 0.473] | tf=0.3540 | anti=0.00002 | ipr_pmin=2.075 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9067 s  均值=0.8999 s  min=0.8890  max=0.9107
+[SH] n=50  forward=285.7ms  backward=605.1ms  合计=890.8ms
+[PROOF-DL] 第14700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(58796, 58799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.8ms  合计=889.4ms
+[SH] n=50  forward=285.3ms  backward=605.3ms  合计=890.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.836 b_norm=7.2321 nseg=17
+[PROOF-DL] 第14800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(59196, 59199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=603.5ms  合计=888.8ms
+  step 14800/27636 | ce=3.915 | gini=0.503 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.519 | sigma=0.00000/0.03845 | g=[0.109, 0.097, 0.118, 0.203, 0.473] | tf=0.3537 | anti=0.00000 | ipr_pmin=2.344 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9029 s  均值=0.9003 s  min=0.8881  max=0.9116
+[SH] n=50  forward=285.1ms  backward=603.5ms  合计=888.6ms
+[PROOF-DL] 第14900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(59596, 59599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.4ms  合计=888.5ms
+[SH] n=50  forward=285.6ms  backward=603.5ms  合计=889.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.847 b_norm=7.3194 nseg=17
+[PROOF-DL] 第15000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(59996, 59999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.4ms  合计=888.4ms
+  step 15000/27636 | ce=3.992 | gini=0.498 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.519 | sigma=0.00000/0.03848 | g=[0.109, 0.097, 0.118, 0.203, 0.473] | tf=0.3539 | anti=0.00000 | ipr_pmin=2.330 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8999 s  均值=0.8990 s  min=0.8889  max=0.9123
+[SH] n=50  forward=285.1ms  backward=605.2ms  合计=890.2ms
+[PROOF-DL] 第15100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(60396, 60399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.6ms  合计=889.0ms
+[SH] n=50  forward=284.9ms  backward=603.5ms  合计=888.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.861 b_norm=7.4120 nseg=17
+[PROOF-DL] 第15200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(60796, 60799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=605.5ms  合计=890.5ms
+  step 15200/27636 | ce=4.154 | gini=0.502 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.522 | sigma=0.00000/0.03859 | g=[0.108, 0.097, 0.118, 0.204, 0.473] | tf=0.3544 | anti=0.00000 | ipr_pmin=2.257 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9032 s  均值=0.9001 s  min=0.8890  max=0.9933
+[SH] n=50  forward=285.1ms  backward=602.9ms  合计=888.0ms
+[PROOF-DL] 第15300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(61196, 61199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.0ms  合计=887.9ms
+[SH] n=50  forward=285.0ms  backward=603.6ms  合计=888.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.871 b_norm=7.4958 nseg=17
+[PROOF-DL] 第15400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(61596, 61599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.2ms  合计=889.6ms
+  step 15400/27636 | ce=3.660 | gini=0.507 | ipr=3.93(c=0.00/nc=3.93) | coll=    0(0.00%) | tau=0.523 | sigma=0.00000/0.03860 | g=[0.108, 0.097, 0.118, 0.204, 0.473] | tf=0.3545 | anti=0.00005 | ipr_pmin=2.025 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8873 s  均值=0.8988 s  min=0.8873  max=0.9162
+[SH] n=50  forward=284.8ms  backward=601.8ms  合计=886.6ms
+[PROOF-DL] 第15500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(61996, 61999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=601.9ms  合计=886.8ms
+[SH] n=50  forward=285.0ms  backward=604.3ms  合计=889.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.882 b_norm=7.5607 nseg=17
+[PROOF-DL] 第15600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(62396, 62399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.3ms  合计=888.8ms
+  step 15600/27636 | ce=3.879 | gini=0.504 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.522 | sigma=0.00000/0.03858 | g=[0.108, 0.097, 0.118, 0.205, 0.473] | tf=0.3544 | anti=0.00001 | ipr_pmin=2.112 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9041 s  均值=0.8980 s  min=0.8852  max=0.9210
+[SH] n=50  forward=285.2ms  backward=603.3ms  合计=888.5ms
+[PROOF-DL] 第15700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(62796, 62799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=604.6ms  合计=889.7ms
+[SH] n=50  forward=284.9ms  backward=603.7ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.890 b_norm=7.6481 nseg=17
+[PROOF-DL] 第15800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(63196, 63199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=605.2ms  合计=890.5ms
+  step 15800/27636 | ce=4.187 | gini=0.501 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.523 | sigma=0.00000/0.03862 | g=[0.108, 0.097, 0.117, 0.205, 0.473] | tf=0.3546 | anti=0.00001 | ipr_pmin=2.167 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8944 s  均值=0.9000 s  min=0.8892  max=0.9958
+[SH] n=50  forward=284.9ms  backward=603.6ms  合计=888.4ms
+[PROOF-DL] 第15900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(63596, 63599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=604.4ms  合计=889.3ms
+[SH] n=50  forward=285.1ms  backward=604.8ms  合计=889.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.902 b_norm=7.7200 nseg=17
+[PROOF-DL] 第16000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(63996, 63999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=603.7ms  合计=888.7ms
+  step 16000/27636 | ce=3.922 | gini=0.500 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.523 | sigma=0.00000/0.03861 | g=[0.107, 0.096, 0.117, 0.206, 0.473] | tf=0.3546 | anti=0.00000 | ipr_pmin=2.194 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9007 s  均值=0.8994 s  min=0.8897  max=0.9112
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.907 b_norm=7.7509 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.907 b_norm=7.7509 nseg=17
+    [EVAL] step 16016: CE=3.9716 PPL=53.07
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_16016.pt
+[SH] n=50  forward=285.9ms  backward=600.2ms  合计=886.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.909 b_norm=7.7612 nseg=17
+[PROOF-DL] 第16100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(64396, 64399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=605.4ms  合计=891.2ms
+[SH] n=50  forward=285.6ms  backward=605.0ms  合计=890.7ms
+[PROOF-DL] 第16200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(64796, 64799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=603.4ms  合计=889.1ms
+  step 16200/27636 | ce=3.772 | gini=0.497 | ipr=4.05(c=0.00/nc=4.05) | coll=    0(0.00%) | tau=0.524 | sigma=0.00000/0.03865 | g=[0.107, 0.096, 0.117, 0.207, 0.473] | tf=0.3548 | anti=0.00000 | ipr_pmin=2.354 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9056 s  均值=0.8994 s  min=0.7984  max=0.9155
+[SH] n=50  forward=286.3ms  backward=604.6ms  合计=890.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.919 b_norm=7.8225 nseg=17
+[PROOF-DL] 第16300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(65196, 65199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=605.3ms  合计=890.7ms
+[SH] n=50  forward=285.6ms  backward=605.3ms  合计=890.9ms
+[PROOF-DL] 第16400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(65596, 65599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=604.4ms  合计=890.3ms
+  step 16400/27636 | ce=4.146 | gini=0.499 | ipr=4.00(c=0.00/nc=4.00) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03870 | g=[0.107, 0.096, 0.117, 0.207, 0.473] | tf=0.3551 | anti=0.00000 | ipr_pmin=2.331 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9020 s  均值=0.9014 s  min=0.8889  max=0.9931
+[SH] n=50  forward=285.6ms  backward=604.6ms  合计=890.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.933 b_norm=7.9052 nseg=17
+[PROOF-DL] 第16500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(65996, 65999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=604.8ms  合计=890.8ms
+[SH] n=50  forward=285.9ms  backward=604.4ms  合计=890.3ms
+[PROOF-DL] 第16600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(66396, 66399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=603.7ms  合计=889.4ms
+  step 16600/27636 | ce=3.881 | gini=0.498 | ipr=4.02(c=1.00/nc=4.02) | coll=    1(0.01%) | tau=0.525 | sigma=0.00000/0.03869 | g=[0.106, 0.096, 0.117, 0.208, 0.473] | tf=0.3550 | anti=0.00007 | ipr_pmin=1.000 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8936 s  均值=0.9005 s  min=0.8883  max=0.9169
+[SH] n=50  forward=285.7ms  backward=603.9ms  合计=889.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.945 b_norm=8.0031 nseg=17
+[PROOF-DL] 第16700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(66796, 66799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.9ms  合计=889.8ms
+[SH] n=50  forward=285.6ms  backward=603.9ms  合计=889.5ms
+[PROOF-DL] 第16800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(67196, 67199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.3ms  合计=888.3ms
+  step 16800/27636 | ce=4.140 | gini=0.498 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.524 | sigma=0.00000/0.03867 | g=[0.106, 0.096, 0.117, 0.208, 0.472] | tf=0.3549 | anti=0.00000 | ipr_pmin=2.195 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8971 s  均值=0.9001 s  min=0.8887  max=0.9101
+[SH] n=50  forward=285.1ms  backward=603.0ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.953 b_norm=8.0893 nseg=17
+[PROOF-DL] 第16900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(67596, 67599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=602.4ms  合计=888.2ms
+[SH] n=50  forward=285.9ms  backward=602.4ms  合计=888.4ms
+[PROOF-DL] 第17000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(67996, 67999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.7ms  合计=888.8ms
+  step 17000/27636 | ce=4.271 | gini=0.498 | ipr=4.00(c=0.00/nc=4.00) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03867 | g=[0.106, 0.096, 0.117, 0.209, 0.472] | tf=0.3549 | anti=0.00000 | ipr_pmin=2.165 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9060 s  均值=0.8997 s  min=0.8886  max=0.9150
+[SH] n=50  forward=284.8ms  backward=602.2ms  合计=887.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.965 b_norm=8.1701 nseg=17
+[PROOF-DL] 第17100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(68396, 68399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=601.3ms  合计=886.2ms
+[SH] n=50  forward=284.9ms  backward=602.2ms  合计=887.0ms
+[PROOF-DL] 第17200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(68796, 68799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=604.8ms  合计=889.8ms
+  step 17200/27636 | ce=3.609 | gini=0.502 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03869 | g=[0.105, 0.096, 0.117, 0.21, 0.472] | tf=0.3550 | anti=0.00001 | ipr_pmin=2.154 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8967 s  均值=0.8982 s  min=0.8867  max=0.9946
+[SH] n=50  forward=285.3ms  backward=601.2ms  合计=886.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.978 b_norm=8.2713 nseg=17
+[PROOF-DL] 第17300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(69196, 69199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=604.0ms  合计=889.1ms
+[SH] n=50  forward=285.1ms  backward=604.4ms  合计=889.5ms
+[PROOF-DL] 第17400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(69596, 69599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.1ms  合计=889.9ms
+  step 17400/27636 | ce=3.938 | gini=0.502 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03871 | g=[0.105, 0.096, 0.117, 0.211, 0.472] | tf=0.3551 | anti=0.00000 | ipr_pmin=2.164 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8998 s  均值=0.8994 s  min=0.8862  max=0.9135
+[SH] n=50  forward=285.4ms  backward=603.0ms  合计=888.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=1.989 b_norm=8.3586 nseg=17
+[PROOF-DL] 第17500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(69996, 69999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=603.4ms  合计=888.7ms
+[SH] n=50  forward=285.6ms  backward=604.3ms  合计=889.9ms
+[PROOF-DL] 第17600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(70396, 70399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=605.8ms  合计=891.2ms
+  step 17600/27636 | ce=3.739 | gini=0.501 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03870 | g=[0.105, 0.095, 0.117, 0.212, 0.472] | tf=0.3550 | anti=0.00001 | ipr_pmin=2.112 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9039 s  均值=0.9002 s  min=0.8874  max=0.9149
+[SH] n=50  forward=285.9ms  backward=604.7ms  合计=890.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.000 b_norm=8.4431 nseg=17
+[PROOF-DL] 第17700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(70796, 70799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.4ms  合计=889.0ms
+[SH] n=50  forward=285.7ms  backward=604.1ms  合计=889.8ms
+[PROOF-DL] 第17800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(71196, 71199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.4ms  合计=890.0ms
+  step 17800/27636 | ce=3.951 | gini=0.499 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03873 | g=[0.104, 0.095, 0.117, 0.212, 0.472] | tf=0.3552 | anti=0.00000 | ipr_pmin=2.402 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9056 s  均值=0.9011 s  min=0.8903  max=1.0071
+[SH] n=50  forward=285.6ms  backward=604.9ms  合计=890.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.009 b_norm=8.5283 nseg=17
+[PROOF-DL] 第17900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(71596, 71599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=605.7ms  合计=891.3ms
+[SH] n=50  forward=286.0ms  backward=604.1ms  合计=890.1ms
+[PROOF-DL] 第18000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(71996, 71999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=605.2ms  合计=890.9ms
+  step 18000/27636 | ce=3.849 | gini=0.503 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03871 | g=[0.104, 0.095, 0.117, 0.213, 0.471] | tf=0.3551 | anti=0.00001 | ipr_pmin=2.114 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8962 s  均值=0.9013 s  min=0.8915  max=0.9110
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.018 b_norm=8.5999 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.018 b_norm=8.5999 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.018 b_norm=8.5999 nseg=17
+    [EVAL] step 18018: CE=3.9420 PPL=51.52
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_18018.pt
+[SH] n=50  forward=285.8ms  backward=600.0ms  合计=885.8ms
+[PROOF-DL] 第18100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(72396, 72399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.1ms  合计=889.8ms
+[SH] n=50  forward=285.3ms  backward=604.0ms  合计=889.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.025 b_norm=8.6760 nseg=17
+[PROOF-DL] 第18200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(72796, 72799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=604.0ms  合计=889.4ms
+  step 18200/27636 | ce=3.807 | gini=0.501 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03871 | g=[0.103, 0.095, 0.117, 0.214, 0.471] | tf=0.3551 | anti=0.00004 | ipr_pmin=1.830 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9037 s  均值=0.8992 s  min=0.7962  max=0.9148
+[SH] n=50  forward=286.4ms  backward=604.0ms  合计=890.3ms
+[PROOF-DL] 第18300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(73196, 73199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.6ms  合计=888.8ms
+[SH] n=50  forward=285.2ms  backward=602.0ms  合计=887.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.037 b_norm=8.7759 nseg=17
+[PROOF-DL] 第18400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(73596, 73599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.7ms  合计=889.2ms
+  step 18400/27636 | ce=3.930 | gini=0.503 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03869 | g=[0.103, 0.095, 0.117, 0.214, 0.471] | tf=0.3550 | anti=0.00001 | ipr_pmin=2.060 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8992 s  均值=0.9002 s  min=0.8911  max=1.0040
+[SH] n=50  forward=285.1ms  backward=604.4ms  合计=889.5ms
+[PROOF-DL] 第18500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(73996, 73999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=602.6ms  合计=887.8ms
+[SH] n=50  forward=285.4ms  backward=603.7ms  合计=889.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.045 b_norm=8.8641 nseg=17
+[PROOF-DL] 第18600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(74396, 74399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=605.4ms  合计=890.5ms
+  step 18600/27636 | ce=4.069 | gini=0.497 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03874 | g=[0.103, 0.095, 0.116, 0.215, 0.471] | tf=0.3553 | anti=0.00000 | ipr_pmin=2.279 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9008 s  均值=0.8999 s  min=0.8900  max=0.9108
+[SH] n=50  forward=285.2ms  backward=605.0ms  合计=890.2ms
+[PROOF-DL] 第18700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(74796, 74799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.7ms  合计=889.3ms
+[SH] n=50  forward=285.2ms  backward=605.4ms  合计=890.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.054 b_norm=8.9495 nseg=17
+[PROOF-DL] 第18800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(75196, 75199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=602.3ms  合计=887.7ms
+  step 18800/27636 | ce=3.975 | gini=0.499 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03878 | g=[0.102, 0.095, 0.116, 0.216, 0.471] | tf=0.3555 | anti=0.00000 | ipr_pmin=2.249 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8944 s  均值=0.9003 s  min=0.8863  max=0.9152
+[SH] n=50  forward=285.6ms  backward=603.6ms  合计=889.3ms
+[PROOF-DL] 第18900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(75596, 75599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.0ms  合计=889.7ms
+[SH] n=50  forward=286.3ms  backward=603.4ms  合计=889.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.063 b_norm=9.0375 nseg=17
+[PROOF-DL] 第19000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(75996, 75999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=601.9ms  合计=887.7ms
+  step 19000/27636 | ce=4.162 | gini=0.496 | ipr=4.09(c=0.00/nc=4.09) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03876 | g=[0.102, 0.095, 0.116, 0.216, 0.47] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.276 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8997 s  均值=0.8998 s  min=0.8889  max=0.9185
+[SH] n=50  forward=285.8ms  backward=602.2ms  合计=888.0ms
+[PROOF-DL] 第19100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(76396, 76399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=601.1ms  合计=887.0ms
+[SH] n=50  forward=285.7ms  backward=602.5ms  合计=888.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.074 b_norm=9.1210 nseg=17
+[PROOF-DL] 第19200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(76796, 76799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.2ms  合计=889.0ms
+  step 19200/27636 | ce=4.156 | gini=0.494 | ipr=4.09(c=0.00/nc=4.09) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03874 | g=[0.101, 0.095, 0.116, 0.217, 0.47] | tf=0.3552 | anti=0.00000 | ipr_pmin=2.232 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9045 s  均值=0.8993 s  min=0.8858  max=1.0132
+[SH] n=50  forward=285.9ms  backward=603.9ms  合计=889.8ms
+[PROOF-DL] 第19300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(77196, 77199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.9ms  合计=890.6ms
+[SH] n=50  forward=285.9ms  backward=603.8ms  合计=889.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.085 b_norm=9.1976 nseg=17
+[PROOF-DL] 第19400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(77596, 77599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=604.3ms  合计=890.2ms
+  step 19400/27636 | ce=3.735 | gini=0.499 | ipr=4.04(c=0.00/nc=4.04) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03872 | g=[0.101, 0.095, 0.116, 0.218, 0.47] | tf=0.3551 | anti=0.00001 | ipr_pmin=2.044 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9040 s  均值=0.9008 s  min=0.8922  max=0.9118
+[SH] n=50  forward=286.1ms  backward=604.7ms  合计=890.8ms
+[PROOF-DL] 第19500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(77996, 77999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.7ms  合计=890.5ms
+[SH] n=50  forward=285.9ms  backward=604.5ms  合计=890.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.093 b_norm=9.2944 nseg=17
+[PROOF-DL] 第19600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(78396, 78399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=605.0ms  合计=890.6ms
+  step 19600/27636 | ce=3.851 | gini=0.494 | ipr=4.08(c=0.00/nc=4.08) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03874 | g=[0.101, 0.095, 0.116, 0.219, 0.47] | tf=0.3553 | anti=0.00000 | ipr_pmin=2.310 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9009 s  均值=0.9012 s  min=0.8927  max=0.9159
+[SH] n=50  forward=285.9ms  backward=603.6ms  合计=889.5ms
+[PROOF-DL] 第19700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(78796, 78799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.3ms  合计=890.1ms
+[SH] n=50  forward=285.5ms  backward=604.1ms  合计=889.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.105 b_norm=9.3799 nseg=17
+[PROOF-DL] 第19800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(79196, 79199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.2ms  合计=888.7ms
+[PEAK] step=19800 alloc=6.00 reserved=44.37 peak=40.36 GiB
+  step 19800/27636 | ce=3.854 | gini=0.506 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03877 | g=[0.101, 0.095, 0.116, 0.22, 0.469] | tf=0.3554 | anti=0.00002 | ipr_pmin=2.085 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8990 s  均值=0.9007 s  min=0.8918  max=1.0049
+[SH] n=50  forward=285.4ms  backward=604.4ms  合计=889.8ms
+[PROOF-DL] 第19900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(79596, 79599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=603.6ms  合计=888.8ms
+[SH] n=50  forward=285.4ms  backward=604.4ms  合计=889.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.116 b_norm=9.4674 nseg=17
+[PROOF-DL] 第20000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(79996, 79999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=605.6ms  合计=890.7ms
+  step 20000/27636 | ce=3.931 | gini=0.506 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03878 | g=[0.1, 0.095, 0.116, 0.22, 0.469] | tf=0.3555 | anti=0.00001 | ipr_pmin=2.139 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9064 s  均值=0.9004 s  min=0.8915  max=0.9120
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.120 b_norm=9.4944 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.120 b_norm=9.4944 nseg=17
+    [EVAL] step 20020: CE=3.9213 PPL=50.47
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_20020.pt
+[SH] n=50  forward=284.9ms  backward=601.2ms  合计=886.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.122 b_norm=9.5077 nseg=17
+[PROOF-DL] 第20100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(80396, 80399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=602.3ms  合计=886.6ms
+[SH] n=50  forward=284.0ms  backward=603.3ms  合计=887.3ms
+[PROOF-DL] 第20200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(80796, 80799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.1ms  backward=602.5ms  合计=886.5ms
+  step 20200/27636 | ce=3.968 | gini=0.500 | ipr=4.03(c=0.00/nc=4.03) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.1, 0.094, 0.116, 0.221, 0.469] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.215 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9007 s  均值=0.8974 s  min=0.7923  max=0.9093
+[SH] n=50  forward=284.7ms  backward=603.0ms  合计=887.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.133 b_norm=9.6011 nseg=17
+[PROOF-DL] 第20300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(81196, 81199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=283.7ms  backward=602.7ms  合计=886.4ms
+[SH] n=50  forward=283.5ms  backward=603.1ms  合计=886.6ms
+[PROOF-DL] 第20400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(81596, 81599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=283.9ms  backward=604.3ms  合计=888.2ms
+  step 20400/27636 | ce=3.785 | gini=0.503 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03879 | g=[0.1, 0.094, 0.115, 0.221, 0.469] | tf=0.3555 | anti=0.00000 | ipr_pmin=2.256 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9023 s  均值=0.8984 s  min=0.8868  max=1.0012
+[SH] n=50  forward=283.5ms  backward=602.9ms  合计=886.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.142 b_norm=9.6694 nseg=17
+[PROOF-DL] 第20500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(81996, 81999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.0ms  backward=603.0ms  合计=887.0ms
+[SH] n=50  forward=284.3ms  backward=603.1ms  合计=887.4ms
+[PROOF-DL] 第20600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(82396, 82399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=603.8ms  合计=888.2ms
+  step 20600/27636 | ce=3.992 | gini=0.503 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.1, 0.094, 0.115, 0.222, 0.469] | tf=0.3556 | anti=0.00002 | ipr_pmin=2.055 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8992 s  均值=0.8979 s  min=0.8840  max=0.9095
+[SH] n=50  forward=285.0ms  backward=605.5ms  合计=890.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.153 b_norm=9.7527 nseg=17
+[PROOF-DL] 第20700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(82796, 82799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=602.9ms  合计=887.8ms
+[SH] n=50  forward=285.3ms  backward=604.0ms  合计=889.3ms
+[PROOF-DL] 第20800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(83196, 83199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=604.4ms  合计=889.4ms
+  step 20800/27636 | ce=3.919 | gini=0.505 | ipr=3.96(c=0.00/nc=3.96) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03876 | g=[0.099, 0.094, 0.115, 0.223, 0.468] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.209 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9008 s  均值=0.8999 s  min=0.8867  max=0.9088
+[SH] n=50  forward=285.3ms  backward=603.1ms  合计=888.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.170 b_norm=9.8392 nseg=17
+[PROOF-DL] 第20900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(83596, 83599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=602.5ms  合计=887.6ms
+[SH] n=50  forward=286.0ms  backward=604.5ms  合计=890.5ms
+[PROOF-DL] 第21000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(83996, 83999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=605.0ms  合计=890.2ms
+  step 21000/27636 | ce=3.827 | gini=0.507 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03877 | g=[0.099, 0.094, 0.115, 0.224, 0.468] | tf=0.3554 | anti=0.00003 | ipr_pmin=2.107 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9001 s  均值=0.8999 s  min=0.8881  max=0.9274
+[SH] n=50  forward=285.1ms  backward=603.6ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.178 b_norm=9.9455 nseg=17
+[PROOF-DL] 第21100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(84396, 84399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=603.3ms  合计=888.4ms
+[SH] n=50  forward=285.3ms  backward=602.5ms  合计=887.8ms
+[PROOF-DL] 第21200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(84796, 84799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=605.6ms  合计=891.0ms
+  step 21200/27636 | ce=3.957 | gini=0.502 | ipr=4.00(c=0.00/nc=4.00) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03878 | g=[0.099, 0.094, 0.115, 0.225, 0.468] | tf=0.3555 | anti=0.00000 | ipr_pmin=2.240 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9013 s  均值=0.9001 s  min=0.8903  max=1.0042
+[SH] n=50  forward=285.4ms  backward=604.7ms  合计=890.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.188 b_norm=10.0127 nseg=17
+[PROOF-DL] 第21300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(85196, 85199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.2ms  合计=889.9ms
+[SH] n=50  forward=285.6ms  backward=604.4ms  合计=890.0ms
+[PROOF-DL] 第21400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(85596, 85599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=602.9ms  合计=888.8ms
+  step 21400/27636 | ce=3.932 | gini=0.498 | ipr=4.05(c=0.00/nc=4.05) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03876 | g=[0.099, 0.094, 0.114, 0.226, 0.467] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.227 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9017 s  均值=0.9005 s  min=0.8912  max=0.9106
+[SH] n=50  forward=285.9ms  backward=603.5ms  合计=889.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.201 b_norm=10.1219 nseg=17
+[PROOF-DL] 第21500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(85996, 85999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.8ms  合计=890.4ms
+[SH] n=50  forward=286.0ms  backward=605.1ms  合计=891.1ms
+[PROOF-DL] 第21600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(86396, 86399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=604.8ms  合计=890.4ms
+  step 21600/27636 | ce=3.857 | gini=0.505 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.099, 0.093, 0.114, 0.226, 0.467] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.229 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8961 s  均值=0.9009 s  min=0.8901  max=0.9131
+[SH] n=50  forward=285.8ms  backward=603.7ms  合计=889.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.213 b_norm=10.2244 nseg=17
+[PROOF-DL] 第21700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(86796, 86799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.5ms  backward=604.7ms  合计=891.2ms
+[SH] n=50  forward=285.7ms  backward=605.2ms  合计=890.9ms
+[PROOF-DL] 第21800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(87196, 87199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=604.8ms  合计=890.7ms
+  step 21800/27636 | ce=4.047 | gini=0.503 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.098, 0.093, 0.114, 0.227, 0.467] | tf=0.3556 | anti=0.00001 | ipr_pmin=2.171 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8953 s  均值=0.9013 s  min=0.8900  max=0.9328
+[SH] n=50  forward=285.8ms  backward=603.4ms  合计=889.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.223 b_norm=10.3276 nseg=17
+[PROOF-DL] 第21900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(87596, 87599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.1ms  合计=889.0ms
+[SH] n=50  forward=286.0ms  backward=603.5ms  合计=889.5ms
+[PROOF-DL] 第22000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(87996, 87999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=603.9ms  合计=889.9ms
+  step 22000/27636 | ce=3.743 | gini=0.501 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.098, 0.093, 0.114, 0.228, 0.467] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.283 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8982 s  均值=0.9009 s  min=0.8914  max=1.0089
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.233 b_norm=10.4074 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.233 b_norm=10.4074 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.233 b_norm=10.4074 nseg=17
+    [EVAL] step 22022: CE=3.9081 PPL=49.80
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_22022.pt
+[SH] n=50  forward=286.2ms  backward=602.3ms  合计=888.5ms
+[PROOF-DL] 第22100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(88396, 88399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.1ms  backward=604.1ms  合计=890.2ms
+[SH] n=50  forward=286.0ms  backward=604.2ms  合计=890.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.237 b_norm=10.4632 nseg=17
+[PROOF-DL] 第22200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(88796, 88799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.7ms  backward=605.2ms  合计=890.8ms
+  step 22200/27636 | ce=4.017 | gini=0.502 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03877 | g=[0.098, 0.093, 0.114, 0.229, 0.466] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.328 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8983 s  均值=0.9007 s  min=0.8021  max=0.9127
+[SH] n=50  forward=286.4ms  backward=604.2ms  合计=890.6ms
+[PROOF-DL] 第22300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(89196, 89199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=603.7ms  合计=889.5ms
+[SH] n=50  forward=285.8ms  backward=604.0ms  合计=889.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.246 b_norm=10.5609 nseg=17
+[PROOF-DL] 第22400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(89596, 89599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=604.4ms  合计=890.3ms
+  step 22400/27636 | ce=3.954 | gini=0.503 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03882 | g=[0.097, 0.092, 0.114, 0.23, 0.466] | tf=0.3557 | anti=0.00002 | ipr_pmin=2.130 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9026 s  均值=0.9015 s  min=0.8909  max=1.0175
+[SH] n=50  forward=286.0ms  backward=603.7ms  合计=889.7ms
+[PROOF-DL] 第22500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(89996, 89999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.3ms  合计=890.1ms
+[SH] n=50  forward=285.9ms  backward=604.6ms  合计=890.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.254 b_norm=10.6508 nseg=17
+[PROOF-DL] 第22600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(90396, 90399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=605.2ms  合计=890.8ms
+  step 22600/27636 | ce=4.064 | gini=0.502 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03877 | g=[0.097, 0.092, 0.114, 0.231, 0.466] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.271 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9038 s  均值=0.9010 s  min=0.8911  max=0.9106
+[SH] n=50  forward=285.4ms  backward=605.6ms  合计=891.0ms
+[PROOF-DL] 第22700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(90796, 90799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.8ms  backward=604.3ms  合计=890.1ms
+[SH] n=50  forward=286.0ms  backward=604.2ms  合计=890.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.265 b_norm=10.7577 nseg=17
+[PROOF-DL] 第22800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(91196, 91199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=605.2ms  合计=890.8ms
+  step 22800/27636 | ce=4.025 | gini=0.500 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03881 | g=[0.097, 0.092, 0.114, 0.231, 0.466] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.299 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8967 s  均值=0.9012 s  min=0.8926  max=0.9193
+[SH] n=50  forward=285.8ms  backward=604.7ms  合计=890.5ms
+[PROOF-DL] 第22900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(91596, 91599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=605.2ms  合计=890.7ms
+[SH] n=50  forward=285.6ms  backward=605.0ms  合计=890.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.275 b_norm=10.8536 nseg=17
+[PROOF-DL] 第23000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(91996, 91999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.3ms  backward=603.5ms  合计=889.8ms
+  step 23000/27636 | ce=3.941 | gini=0.504 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03882 | g=[0.096, 0.092, 0.114, 0.232, 0.465] | tf=0.3557 | anti=0.00001 | ipr_pmin=2.111 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9022 s  均值=0.9012 s  min=0.8925  max=0.9249
+[SH] n=50  forward=285.6ms  backward=604.8ms  合计=890.4ms
+[PROOF-DL] 第23100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(92396, 92399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=614.9ms  合计=900.5ms
+[SH] n=50  forward=285.5ms  backward=602.4ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.290 b_norm=10.9421 nseg=17
+[PROOF-DL] 第23200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(92796, 92799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=602.3ms  合计=887.4ms
+  step 23200/27636 | ce=3.819 | gini=0.504 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03882 | g=[0.096, 0.092, 0.114, 0.233, 0.465] | tf=0.3557 | anti=0.00001 | ipr_pmin=2.142 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8915 s  均值=0.9028 s  min=0.8881  max=1.4178
+[SH] n=50  forward=285.2ms  backward=602.9ms  合计=888.2ms
+[PROOF-DL] 第23300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(93196, 93199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.6ms  合计=888.6ms
+[SH] n=50  forward=284.9ms  backward=604.3ms  合计=889.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.300 b_norm=11.0406 nseg=17
+[PROOF-DL] 第23400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(93596, 93599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=603.4ms  合计=888.3ms
+  step 23400/27636 | ce=3.961 | gini=0.507 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03881 | g=[0.096, 0.092, 0.114, 0.234, 0.465] | tf=0.3556 | anti=0.00001 | ipr_pmin=2.027 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8965 s  均值=0.8993 s  min=0.8871  max=0.9119
+[SH] n=50  forward=285.0ms  backward=603.6ms  合计=888.6ms
+[PROOF-DL] 第23500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(93996, 93999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=604.3ms  合计=889.8ms
+[SH] n=50  forward=284.9ms  backward=602.0ms  合计=886.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.312 b_norm=11.1428 nseg=17
+[PROOF-DL] 第23600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(94396, 94399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=602.4ms  合计=886.8ms
+  step 23600/27636 | ce=4.426 | gini=0.498 | ipr=4.06(c=0.00/nc=4.06) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.096, 0.092, 0.114, 0.235, 0.464] | tf=0.3556 | anti=0.00001 | ipr_pmin=2.156 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8955 s  均值=0.8992 s  min=0.8872  max=0.9157
+[SH] n=50  forward=284.2ms  backward=603.7ms  合计=887.9ms
+[PROOF-DL] 第23700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(94796, 94799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=602.8ms  合计=888.0ms
+[SH] n=50  forward=284.2ms  backward=603.3ms  合计=887.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.323 b_norm=11.2415 nseg=17
+[PROOF-DL] 第23800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(95196, 95199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.3ms  backward=603.0ms  合计=887.3ms
+  step 23800/27636 | ce=4.018 | gini=0.503 | ipr=4.02(c=0.00/nc=4.02) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03879 | g=[0.095, 0.091, 0.114, 0.235, 0.464] | tf=0.3555 | anti=0.00003 | ipr_pmin=2.030 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8986 s  均值=0.8987 s  min=0.8883  max=0.9366
+[SH] n=50  forward=284.4ms  backward=601.6ms  合计=885.9ms
+[PROOF-DL] 第23900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(95596, 95599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.2ms  backward=600.9ms  合计=885.1ms
+[SH] n=50  forward=284.6ms  backward=603.2ms  合计=887.8ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.331 b_norm=11.3532 nseg=17
+[PROOF-DL] 第24000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(95996, 95999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.5ms  backward=602.8ms  合计=887.4ms
+  step 24000/27636 | ce=3.997 | gini=0.501 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03881 | g=[0.095, 0.091, 0.114, 0.236, 0.464] | tf=0.3556 | anti=0.00001 | ipr_pmin=2.093 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.8922 s  均值=0.8981 s  min=0.8873  max=1.0098
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.335 b_norm=11.3791 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.335 b_norm=11.3791 nseg=17
+    [EVAL] step 24024: CE=3.8688 PPL=47.89
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_24024.pt
+[SH] n=50  forward=285.0ms  backward=599.9ms  合计=884.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.337 b_norm=11.3912 nseg=17
+[PROOF-DL] 第24100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(96396, 96399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=602.3ms  合计=887.7ms
+[SH] n=50  forward=285.2ms  backward=602.5ms  合计=887.7ms
+[PROOF-DL] 第24200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(96796, 96799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=603.2ms  合计=888.3ms
+  step 24200/27636 | ce=4.092 | gini=0.507 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.095, 0.091, 0.114, 0.237, 0.463] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.420 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9033 s  均值=0.8981 s  min=0.7964  max=0.9112
+[SH] n=50  forward=285.8ms  backward=602.9ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.348 b_norm=11.4790 nseg=17
+[PROOF-DL] 第24300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(97196, 97199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.9ms  合计=889.2ms
+[SH] n=50  forward=285.5ms  backward=604.4ms  合计=889.9ms
+[PROOF-DL] 第24400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(97596, 97599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=604.1ms  合计=889.7ms
+  step 24400/27636 | ce=3.562 | gini=0.507 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03879 | g=[0.095, 0.09, 0.114, 0.238, 0.463] | tf=0.3555 | anti=0.00000 | ipr_pmin=2.214 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9014 s  均值=0.9013 s  min=0.8898  max=1.0259
+[SH] n=50  forward=285.9ms  backward=603.1ms  合计=889.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.362 b_norm=11.5950 nseg=17
+[PROOF-DL] 第24500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(97996, 97999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.2ms  合计=888.7ms
+[SH] n=50  forward=285.5ms  backward=604.1ms  合计=889.6ms
+[PROOF-DL] 第24600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(98396, 98399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.2ms  合计=888.7ms
+  step 24600/27636 | ce=3.712 | gini=0.500 | ipr=4.01(c=0.00/nc=4.01) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03879 | g=[0.094, 0.09, 0.114, 0.239, 0.463] | tf=0.3555 | anti=0.00001 | ipr_pmin=2.212 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9034 s  均值=0.9003 s  min=0.8887  max=0.9218
+[SH] n=50  forward=285.6ms  backward=603.8ms  合计=889.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.373 b_norm=11.6932 nseg=17
+[PROOF-DL] 第24700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(98796, 98799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.9ms  backward=603.6ms  合计=889.5ms
+[SH] n=50  forward=286.4ms  backward=604.1ms  合计=890.5ms
+[PROOF-DL] 第24800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(99196, 99199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=602.1ms  合计=887.4ms
+  step 24800/27636 | ce=3.747 | gini=0.502 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03876 | g=[0.094, 0.09, 0.114, 0.24, 0.462] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.366 | 2 st/s | lr=3.00e-04 [WIN]
+[LS] n=200  上一步=0.9060 s  均值=0.9006 s  min=0.8888  max=0.9316
+[SH] n=50  forward=285.5ms  backward=602.1ms  合计=887.6ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.384 b_norm=11.8079 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.385 b_norm=11.8166 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.385 b_norm=11.8166 nseg=17
+    [EVAL] step 24875: CE=3.8689 PPL=47.89
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_24875.pt
+[PROOF-DL] 第24900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(99596, 99599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=599.9ms  合计=885.9ms
+[SH] n=50  forward=285.8ms  backward=603.3ms  合计=889.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.390 b_norm=11.8505 nseg=17
+[PROOF-DL] 第25000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(99996, 99999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=293.5ms  backward=603.7ms  合计=897.2ms
+  step 25000/27636 | ce=3.827 | gini=0.507 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03877 | g=[0.094, 0.09, 0.114, 0.241, 0.462] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.228 | 2 st/s | lr=2.98e-04 [WIN]
+[LS] n=200  上一步=0.8946 s  均值=0.9016 s  min=0.7976  max=1.2883
+[SH] n=50  forward=285.1ms  backward=603.8ms  合计=889.0ms
+[PROOF-DL] 第25100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(100396, 100399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.2ms  backward=601.7ms  合计=888.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.400 b_norm=11.9344 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.400 b_norm=11.9344 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.400 b_norm=11.9344 nseg=17
+    [EVAL] step 25100: CE=3.8559 PPL=47.27
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_25100.pt
+[SH] n=50  forward=285.8ms  backward=600.3ms  合计=886.1ms
+[PROOF-DL] 第25200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(100796, 100799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=602.0ms  合计=887.4ms
+  step 25200/27636 | ce=3.849 | gini=0.505 | ipr=3.99(c=0.00/nc=3.99) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03878 | g=[0.094, 0.089, 0.114, 0.242, 0.461] | tf=0.3555 | anti=0.00001 | ipr_pmin=2.051 | 2 st/s | lr=2.90e-04 [WIN]
+[LS] n=200  上一步=0.8962 s  均值=0.8993 s  min=0.7952  max=0.9454
+[SH] n=50  forward=285.3ms  backward=602.3ms  合计=887.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.409 b_norm=12.0133 nseg=17
+[PROOF-DL] 第25300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(101196, 101199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=602.7ms  合计=887.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.412 b_norm=12.0462 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.412 b_norm=12.0462 nseg=17
+    [EVAL] step 25325: CE=3.8630 PPL=47.61
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_25325.pt
+[SH] n=50  forward=285.8ms  backward=599.4ms  合计=885.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.415 b_norm=12.0606 nseg=17
+[PROOF-DL] 第25400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(101596, 101599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=602.6ms  合计=887.5ms
+  step 25400/27636 | ce=3.644 | gini=0.508 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03874 | g=[0.094, 0.089, 0.114, 0.243, 0.461] | tf=0.3552 | anti=0.00002 | ipr_pmin=2.039 | 2 st/s | lr=2.75e-04 [WIN]
+[LS] n=200  上一步=0.8939 s  均值=0.8987 s  min=0.8004  max=0.9254
+[SH] n=50  forward=284.8ms  backward=602.4ms  合计=887.2ms
+[PROOF-DL] 第25500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(101996, 101999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.4ms  backward=602.6ms  合计=887.0ms
+[SH] n=50  forward=285.3ms  backward=601.8ms  合计=887.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.423 b_norm=12.1870 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.423 b_norm=12.1870 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.423 b_norm=12.1870 nseg=17
+    [EVAL] step 25550: CE=3.8423 PPL=46.63
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_25550.pt
+[PROOF-DL] 第25600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(102396, 102399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=600.4ms  合计=885.5ms
+  step 25600/27636 | ce=3.694 | gini=0.506 | ipr=3.93(c=0.00/nc=3.93) | coll=    0(0.00%) | tau=0.525 | sigma=0.00000/0.03870 | g=[0.093, 0.089, 0.114, 0.244, 0.46] | tf=0.3550 | anti=0.00000 | ipr_pmin=2.274 | 2 st/s | lr=2.53e-04 [WIN]
+[LS] n=200  上一步=0.8999 s  均值=0.8983 s  min=0.7932  max=0.9320
+[SH] n=50  forward=285.0ms  backward=602.9ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.431 b_norm=12.2471 nseg=17
+[PROOF-DL] 第25700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(102796, 102799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=284.9ms  backward=601.7ms  合计=886.6ms
+[SH] n=50  forward=285.0ms  backward=602.0ms  合计=887.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.438 b_norm=12.3045 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.438 b_norm=12.3045 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.438 b_norm=12.3045 nseg=17
+    [EVAL] step 25775: CE=3.8257 PPL=45.87
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_25775.pt
+[PROOF-DL] 第25800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(103196, 103199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.4ms  backward=599.4ms  合计=885.8ms
+  step 25800/27636 | ce=3.611 | gini=0.505 | ipr=3.96(c=0.00/nc=3.96) | coll=    0(0.00%) | tau=0.526 | sigma=0.00000/0.03871 | g=[0.093, 0.089, 0.114, 0.245, 0.46] | tf=0.3551 | anti=0.00000 | ipr_pmin=2.258 | 2 st/s | lr=2.27e-04 [WIN]
+[LS] n=200  上一步=0.8948 s  均值=0.8985 s  min=0.7955  max=0.9649
+[SH] n=50  forward=285.6ms  backward=602.9ms  合计=888.4ms
+[PROOF-DL] 第25900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(103596, 103599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.4ms  backward=602.6ms  合计=889.0ms
+[SH] n=50  forward=285.4ms  backward=603.1ms  合计=888.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.448 b_norm=12.3639 nseg=17
+[PROOF-DL] 第26000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(103996, 103999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.0ms  backward=602.6ms  合计=888.6ms
+  step 26000/27636 | ce=3.984 | gini=0.507 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03876 | g=[0.093, 0.088, 0.113, 0.247, 0.459] | tf=0.3554 | anti=0.00000 | ipr_pmin=2.161 | 2 st/s | lr=1.96e-04 [WIN]
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.453 b_norm=12.3830 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.453 b_norm=12.3830 nseg=17
+    [EVAL] step 26000: CE=3.8008 PPL=44.74
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26000.pt
+[LS] n=200  上一步=0.8977 s  均值=0.9002 s  min=0.8883  max=0.9403
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.455 b_norm=12.3911 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.455 b_norm=12.3911 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.455 b_norm=12.3911 nseg=17
+    [EVAL] step 26026: CE=3.7941 PPL=44.44
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26026.pt
+[SH] n=50  forward=285.9ms  backward=595.7ms  合计=881.6ms
+[PROOF-DL] 第26100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(104396, 104399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.0ms  合计=888.7ms
+[SH] n=50  forward=285.4ms  backward=603.6ms  合计=889.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.463 b_norm=12.4298 nseg=17
+[PROOF-DL] 第26200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(104796, 104799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=603.1ms  合计=888.5ms
+  step 26200/27636 | ce=3.465 | gini=0.511 | ipr=3.92(c=0.00/nc=3.92) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03875 | g=[0.092, 0.088, 0.113, 0.248, 0.459] | tf=0.3553 | anti=0.00001 | ipr_pmin=2.113 | 2 st/s | lr=1.64e-04 [WIN]
+[LS] n=200  上一步=0.8977 s  均值=0.8989 s  min=0.8004  max=0.9109
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.464 b_norm=12.4535 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.464 b_norm=12.4535 nseg=17
+    [EVAL] step 26225: CE=3.7801 PPL=43.82
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26225.pt
+[SH] n=50  forward=285.8ms  backward=599.4ms  合计=885.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.466 b_norm=12.4616 nseg=17
+[PROOF-DL] 第26300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(105196, 105199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.3ms  合计=888.7ms
+[SH] n=50  forward=285.0ms  backward=602.3ms  合计=887.3ms
+[PROOF-DL] 第26400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(105596, 105599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.0ms  backward=600.6ms  合计=885.5ms
+  step 26400/27636 | ce=3.763 | gini=0.493 | ipr=4.09(c=0.00/nc=4.09) | coll=    0(0.00%) | tau=0.527 | sigma=0.00000/0.03875 | g=[0.092, 0.087, 0.113, 0.25, 0.458] | tf=0.3553 | anti=0.00000 | ipr_pmin=2.410 | 2 st/s | lr=1.31e-04 [WIN]
+[LS] n=200  上一步=0.8917 s  均值=0.8985 s  min=0.8128  max=0.9110
+[SH] n=50  forward=285.6ms  backward=600.4ms  合计=886.0ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.473 b_norm=12.5276 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.473 b_norm=12.5276 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.473 b_norm=12.5276 nseg=17
+    [EVAL] step 26450: CE=3.7560 PPL=42.78
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26450.pt
+[PROOF-DL] 第26500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(105996, 105999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.3ms  backward=598.8ms  合计=884.2ms
+[SH] n=50  forward=285.3ms  backward=602.6ms  合计=887.9ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.477 b_norm=12.5590 nseg=17
+[PROOF-DL] 第26600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(106396, 106399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.2ms  backward=602.9ms  合计=888.1ms
+  step 26600/27636 | ce=3.831 | gini=0.509 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.528 | sigma=0.00000/0.03880 | g=[0.091, 0.087, 0.113, 0.251, 0.458] | tf=0.3556 | anti=0.00000 | ipr_pmin=2.246 | 2 st/s | lr=9.94e-05 [WIN]
+[LS] n=200  上一步=0.8973 s  均值=0.8980 s  min=0.7984  max=0.9258
+[SH] n=50  forward=285.4ms  backward=602.9ms  合计=888.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.479 b_norm=12.5882 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.479 b_norm=12.5882 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.479 b_norm=12.5882 nseg=17
+    [EVAL] step 26675: CE=3.7388 PPL=42.05
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26675.pt
+[PROOF-DL] 第26700次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(106796, 106799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.4ms  backward=599.9ms  合计=886.3ms
+[SH] n=50  forward=285.8ms  backward=603.6ms  合计=889.4ms
+[PROOF-DL] 第26800次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(107196, 107199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=603.0ms  合计=888.6ms
+  step 26800/27636 | ce=3.841 | gini=0.506 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03883 | g=[0.09, 0.087, 0.113, 0.252, 0.457] | tf=0.3558 | anti=0.00000 | ipr_pmin=2.347 | 2 st/s | lr=7.07e-05 [WIN]
+[LS] n=200  上一步=0.8965 s  均值=0.8997 s  min=0.7990  max=0.9306
+[SH] n=50  forward=285.6ms  backward=603.7ms  合计=889.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.482 b_norm=12.6170 nseg=17
+[PROOF-DL] 第26900次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(107596, 107599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.3ms  backward=602.4ms  合计=888.7ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.483 b_norm=12.6198 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.483 b_norm=12.6198 nseg=17
+    [EVAL] step 26900: CE=3.7203 PPL=41.28
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_26900.pt
+[SH] n=50  forward=286.0ms  backward=599.2ms  合计=885.2ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.484 b_norm=12.6245 nseg=17
+[PROOF-DL] 第27000次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(107996, 107999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.3ms  合计=888.8ms
+  step 27000/27636 | ce=3.684 | gini=0.506 | ipr=3.96(c=0.00/nc=3.96) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03885 | g=[0.09, 0.086, 0.113, 0.254, 0.457] | tf=0.3559 | anti=0.00000 | ipr_pmin=2.261 | 2 st/s | lr=4.63e-05 [WIN]
+[LS] n=200  上一步=0.9027 s  均值=0.8996 s  min=0.8008  max=0.9407
+[SH] n=50  forward=285.4ms  backward=602.9ms  合计=888.4ms
+[PROOF-DL] 第27100次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(108396, 108399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.4ms  backward=602.1ms  合计=887.5ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.487 b_norm=12.6425 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.487 b_norm=12.6425 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.487 b_norm=12.6425 nseg=17
+    [EVAL] step 27125: CE=3.7066 PPL=40.71
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_27125.pt
+[SH] n=50  forward=286.6ms  backward=598.1ms  合计=884.6ms
+[PROOF-DL] 第27200次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(108796, 108799)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.9ms  合计=889.4ms
+  step 27200/27636 | ce=3.547 | gini=0.509 | ipr=3.94(c=0.00/nc=3.94) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03884 | g=[0.09, 0.086, 0.113, 0.255, 0.456] | tf=0.3558 | anti=0.00000 | ipr_pmin=2.283 | 2 st/s | lr=2.74e-05 [WIN]
+[LS] n=200  上一步=0.9077 s  均值=0.8992 s  min=0.7970  max=0.9449
+[SH] n=50  forward=285.4ms  backward=602.9ms  合计=888.3ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.488 b_norm=12.6488 nseg=17
+[PROOF-DL] 第27300次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(109196, 109199)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.5ms  backward=603.9ms  合计=889.4ms
+[SH] n=50  forward=286.1ms  backward=602.3ms  合计=888.4ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.489 b_norm=12.6547 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.489 b_norm=12.6547 nseg=17
+    [EVAL] step 27350: CE=3.6992 PPL=40.41
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_27350.pt
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.489 b_norm=12.6549 nseg=17
+[PROOF-DL] 第27400次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(109596, 109599)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.6ms  backward=600.4ms  合计=886.0ms
+  step 27400/27636 | ce=3.636 | gini=0.508 | ipr=3.97(c=0.00/nc=3.97) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03883 | g=[0.089, 0.086, 0.113, 0.257, 0.455] | tf=0.3557 | anti=0.00000 | ipr_pmin=2.282 | 2 st/s | lr=1.52e-05 [WIN]
+[LS] n=200  上一步=0.9067 s  均值=0.8998 s  min=0.7950  max=0.9450
+[SH] n=50  forward=285.4ms  backward=602.3ms  合计=887.7ms
+[PROOF-DL] 第27500次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(109996, 109999)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=285.1ms  backward=602.1ms  合计=887.1ms
+[SH] n=50  forward=285.3ms  backward=602.8ms  合计=888.1ms
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6610 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6615 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6615 nseg=17
+    [EVAL] step 27575: CE=3.6908 PPL=40.08
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_27575.pt
+[PROOF-DL] 第27600次取数｜无扩增 input=(4, 4096)｜上一步尾部=(4, 511)｜行号=(110396, 110399)
+[PROOF-DL] ★拼接后 input=(4, 4608) label=(4, 4608)｜前512 label全-100=False
+[SH] n=50  forward=286.1ms  backward=604.3ms  合计=890.4ms
+  step 27600/27636 | ce=3.435 | gini=0.505 | ipr=3.98(c=0.00/nc=3.98) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03884 | g=[0.089, 0.085, 0.113, 0.258, 0.455] | tf=0.3558 | anti=0.00000 | ipr_pmin=2.256 | 2 st/s | lr=1.01e-05 [WIN]
+[LS] n=200  上一步=0.9056 s  均值=0.8998 s  min=0.7971  max=1.0692
+  step 27636/27636 | ce=3.515 | gini=0.507 | ipr=3.95(c=0.00/nc=3.95) | coll=    0(0.00%) | tau=0.529 | sigma=0.00000/0.03884 | g=[0.089, 0.085, 0.113, 0.258, 0.454] | tf=0.3558 | anti=0.00000 | ipr_pmin=2.377 | 2 st/s | lr=1.00e-05 [WIN]
+    [ALLPOINT] captured at step 27636 -> <DATA_ROOT>/V50B/S2_HET_V38/allpoints/step_27636
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6634 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6634 nseg=17
+[MEM-V10] ext=0 p_norm=1.000 s_norm=2.490 b_norm=12.6634 nseg=17
+    [EVAL] step 27636: CE=3.6883 PPL=39.98
+    [CHECKPOINT] saved <DATA_ROOT>/V50B/S2_HET_V38/checkpoints/step_27636.pt
+
+============================================================
+  V49.2 Training completed at step 27636
+  Duration: 33237s (0.8 st/s)
+  Final CE: 3.5148  Trace: 0.9997
+  IPR: 3.95  Gini: 0.5073
+  Final tf: 0.3558  Phase: WINDOW
+  Final sigma: 0.000000  quantum_sigma: 0.038840
+  Total collapse events: 8
+  metric_g: [0.0889, 0.0852, 0.113, 0.2584, 0.4545] (var=0.0203, ratio=5.33x)
+  Events logged: 27636
+============================================================
+
+[TABBY-MATRIX-A2-4096-DONE] elapsed=33249s

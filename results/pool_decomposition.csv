@@ -1,0 +1,10 @@
+# What heterogeneity alone is worth: S2 (het5) vs S1 (iso) vs G1 (dense)
+# source: MAIN_PAPER §4.3.2; all prefix-free (dyn0), 452.8M tokens, seed 42
+# caveat: S1 differs from S2 in the pool AND the three variables the pool requires
+#         (TABBY_FFN_H 280 vs 376, TABBY_GEN5 0 vs 1, TABBY_SCALE_MODE both_unit vs n_free)
+#         so the S2->S1 gap is "the het5 pool together with what it needs", not heterogeneity alone
+# columns: arm,pool,terminal_ce,gap_vs_S2,share_of_total
+arm,pool,terminal_ce,gap_vs_S2,share_of_total
+S2_HET_V38,het5 (5 functional atoms),3.688281,0.0000,0%
+S1_ISO_V42,iso (5 identical FFNs),3.808645,0.1204,42%
+G1_C4_s42,dense GPT-2,3.974068,0.2858,100%

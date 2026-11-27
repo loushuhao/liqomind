@@ -1,0 +1,4 @@
+data_order,carry_over_arm,carry_over_arm_native_ce,no_carryover_arm,no_carryover_arm_native_ce,off_minus_on,shared_protocol_off_minus_on
+sequential,S2_HET_V38,3.585015,D0_SEQ,3.601727,0.016712,-0.0411
+document_shuffle,G2_HET_DOCSHUF,3.575368,D0_DOC,3.589388,0.014020,-0.0681
+row_shuffle,G_HET_SHUF42,3.564167,ROW_D0,3.567300,0.003133,-0.3385

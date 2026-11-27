@@ -1,0 +1,6 @@
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R1_old4000", "file": "val_4096.npy", "rows": 4000, "dyn0_ce": 3.601537, "dyn1_ce": 3.528691, "delta": -0.072846}
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R3_big4000", "file": "val_big_4096.npy", "rows": 4000, "dyn0_ce": 4.074043, "dyn1_ce": 4.025991, "delta": -0.048052}
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R4_seg4", "file": "val_unseen_4096.npy", "rows": 4000, "dyn0_ce": 4.121996, "dyn1_ce": 4.053506, "delta": -0.06849}
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R_arxiv", "file": "val_4096.npy", "rows": 4000, "dyn0_ce": 3.914202, "dyn1_ce": 3.781739, "delta": -0.132463}
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R_code", "file": "val_4096.npy", "rows": 4000, "dyn0_ce": 2.919478, "dyn1_ce": 2.770614, "delta": -0.148863}
+{"arm": "HET700", "step": 45062, "ckpt": "step_45062.pt", "ruler": "R_pedia", "file": "val_4096.npy", "rows": 4000, "dyn0_ce": 4.199001, "dyn1_ce": 4.107988, "delta": -0.091013}

@@ -1,0 +1,55 @@
+{
+ "method": {
+  "detector": "Fast-DetectGPT conditional-probability curvature, this repository",
+  "model": "gpt2 (OpenAI GPT-2 124M)",
+  "params": 124439808,
+  "seq_len": 512,
+  "chunks_per_text": 6,
+  "mask_ratio": 0.15,
+  "seed": 20261123
+ },
+ "control": {
+  "2112.14938v1.txt": {
+   "n_chunks": 6,
+   "d_median": 3.474,
+   "d_min": 3.264,
+   "d_max": 3.7072
+  },
+  "2112.15009v2.txt": {
+   "n_chunks": 6,
+   "d_median": 3.2411,
+   "d_min": 2.4512,
+   "d_max": 3.7274
+  },
+  "2112.15011v2.txt": {
+   "n_chunks": 6,
+   "d_median": 3.5661,
+   "d_min": 2.7854,
+   "d_max": 3.809
+  },
+  "2112.15043v1.txt": {
+   "n_chunks": 6,
+   "d_median": 3.6162,
+   "d_min": 2.9605,
+   "d_max": 3.829
+  },
+  "2112.15051v1.txt": {
+   "n_chunks": 6,
+   "d_median": 3.4447,
+   "d_min": 1.9709,
+   "d_max": 3.815
+  },
+  "2112.15099v2.txt": {
+   "n_chunks": 6,
+   "d_median": 3.6633,
+   "d_min": 0.8325,
+   "d_max": 3.8577
+  },
+  "2112.15124v1.txt": {
+   "n_chunks": 6,
+   "d_median": 3.3065,
+   "d_min": 3.0081,
+   "d_max": 3.9037
+  }
+ }
+}

@@ -1,0 +1,77 @@
+[
+ {
+  "arxiv": "1609.07843",
+  "title": "Pointer Sentinel Mixture Models",
+  "ok": true
+ },
+ {
+  "arxiv": "1612.04426",
+  "title": "Improving Neural Language Models with a Continuous Cache",
+  "ok": true
+ },
+ {
+  "arxiv": "1909.08053",
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "ok": true
+ },
+ {
+  "arxiv": "2001.08361",
+  "title": "Scaling Laws for Neural Language Models",
+  "ok": true
+ },
+ {
+  "arxiv": "2202.08906",
+  "title": "ST-MoE: Designing Stable and Transferable Sparse Expert Models",
+  "ok": true
+ },
+ {
+  "arxiv": "2204.02311",
+  "title": "PaLM: Scaling Language Modeling with Pathways",
+  "ok": true
+ },
+ {
+  "arxiv": "2209.01667",
+  "title": "A Review of Sparse Expert Models in Deep Learning",
+  "ok": true
+ },
+ {
+  "arxiv": "2309.17453",
+  "title": "Efficient Streaming Language Models with Attention Sinks",
+  "ok": true
+ },
+ {
+  "arxiv": "2402.13718",
+  "title": "$\\infty$Bench: Extending Long Context Evaluation Beyond 100K Tokens",
+  "ok": true
+ },
+ {
+  "arxiv": "2402.17753",
+  "title": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+  "ok": true
+ },
+ {
+  "arxiv": "2402.17762",
+  "title": "Massive Activations in Large Language Models",
+  "ok": true
+ },
+ {
+  "arxiv": "2404.06654",
+  "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
+  "ok": true
+ },
+ {
+  "arxiv": "2406.10149",
+  "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
+  "ok": true
+ },
+ {
+  "arxiv": "2406.17557",
+  "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+  "ok": true
+ },
+ {
+  "arxiv": "2410.10813",
+  "title": "LongMemEval: Benchmarking Chat Assistants on Long-Term Interactive Memory",
+  "ok": true
+ }
+]

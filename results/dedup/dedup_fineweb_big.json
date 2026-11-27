@@ -1,0 +1,25 @@
+{
+ "stream": {
+  "path": "data-disk/FINE/fineweb_4096_2490M.npy",
+  "shape": [608000, 4097],
+  "tokens": 2490368000,
+  "data_md5": "37725bba1d7396b5195fad67ec6bb5b1",
+  "note": "this is the exact stream the C-arm models (R+0/A/B/C, C_HET_S2ENV, C_HET_NOPREFIX, C2_GPT2_FWBIG) were trained on"
+ },
+ "method": {
+  "hash": "rolling polynomial, base 1315423911, masked to 63 bits, computed on GPU",
+  "match": "torch.searchsorted against a sorted reference set held on the GPU",
+  "granularities": ["13-gram (the GPT-3 decontamination criterion)", "50-token (stricter: tests memorisation rather than phrase reuse)", "sentence (fraction of sentences containing at least one 13-gram hit)"],
+  "tokenizer": "GPT-2 BPE, 50257",
+  "machine": "23818, NVIDIA vGPU-48GB"
+ },
+ "results": {
+  "WikiText-2": {"tokens": 283287, "uniq_13gram": 282283, "hits_13gram": 412, "pct_13gram": 0.14595,
+                 "uniq_50token": 283179, "hits_50token": 0, "pct_50token": 0.0,
+                 "sentences": 8919, "sentences_with_hit": 79, "pct_sentences": 0.88575},
+  "PTB": {"tokens": 105243, "uniq_13gram": 105045, "hits_13gram": 0, "pct_13gram": 0.0,
+          "uniq_50token": 105194, "hits_50token": 0, "pct_50token": 0.0,
+          "sentences": 1050, "sentences_with_hit": 0, "pct_sentences": 0.0}
+ },
+ "verdict": "no memorisation. Zero 50-token sequences from either exam appear anywhere in the 2.49-billion-token stream. WikiText-2's 0.146% 13-gram overlap is 412 distinct 13-word strings scattered over 79 of 8,919 sentences (0.886%), none of which extends to 50 tokens -- the signature of common English phrasing, not of having seen the document. PTB is at zero on every granularity."
+}

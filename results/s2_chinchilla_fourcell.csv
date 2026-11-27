@@ -1,0 +1,6 @@
+# LIQOMIND: the Chinchilla-budget arm's four-cell reading (the one-epoch anchor)
+# trained on a prefix of the same stream the 2.49B arms consume (verified row-by-row)
+# 4,000 rows per ruler; dyn0 = prefix-free, dyn1 = 511 real preceding tokens
+arm,budget,steps,ruler,dyn0,dyn1
+S2_HET_V38,Chinchilla 452.8M,27636,R3_big4000,4.135056,4.09766
+S2_HET_V38,Chinchilla 452.8M,27636,R4_seg4,4.182839,4.126456

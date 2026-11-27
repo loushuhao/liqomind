@@ -1,0 +1,21 @@
+# Requirements and cost for this arm. Figures come from the paper: §4.6 states this control runs
+# gpt2_matrix.py --rope at FFN width 3115 on one RTX 6000 Pro (96 GB), and §6.4 gives the cost.
+#
+# status=documented, not verified here. The 96 GB arm is not a claim this release makes about
+# itself: the paper reports it from its own record, and reproducing it needs hardware this
+# release was not tested on. Saying "verified" would be a stronger statement than the evidence.
+name=G1 dense GPT-2 control, 124M, 1 epoch, seed 42
+params=124446468
+min_vram_gb=80
+recommended_vram_gb=96
+vram_note=the dense arm computes the full 50,257-way loss over 4x4096 tokens, which is 3.3 GB of logits before its gradient, so it needs the 96 GB card the paper used; on a 48 GB card it is out of memory before the first step and run.sh refuses rather than trying.
+hours=8
+ckpt_bytes=652221338
+steps=27636
+batch=4
+seq=4096
+tokens=452788224
+paper_section=§4.3
+status=documented
+status_note=this arm is DOCUMENTED, not verified by this release: the paper reports it on a 96 GB card, this package was tested on a 48 GB one where it correctly refuses, and no claim here depends on reproducing it. The launcher and the runner are checked by hand (the model builds, the flags are accepted); the run itself is not.
+expectation=train_ce reads about 26-27 at step 200 and falls to about 9 by step 600, which is what the paper's own G1_C4_s42 log shows (26.9616 / 12.6896 / 9.0742): a transient of the RoPE path at peak learning rate, not a fault. A first-step CE near 10.8 is the wrong expectation here.

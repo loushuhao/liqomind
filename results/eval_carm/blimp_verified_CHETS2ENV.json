@@ -1,0 +1,18 @@
+{
+ "macro_acc": 0.6335,
+ "per_task": {
+  "adjunct_island": 0.546,
+  "anaphor_gender_agreement": 0.487,
+  "determiner_noun_agreement_1": 0.848,
+  "irregular_past_participle_adjectives": 0.192,
+  "passive_1": 0.805,
+  "principle_A_case_1": 1.0,
+  "regular_plural_subject_verb_agreement_1": 0.687,
+  "wh_questions_object_gap": 0.503
+ },
+ "ckpt": "/root/EXAM/cur_C_HET_S2ENV.pt",
+ "ckpt_md5": "e4d29f8fedb4944aebe11d588487b61f",
+ "tau": 0.5371788144111633,
+ "subtasks_used": 8,
+ "subtasks_total": 67
+}
