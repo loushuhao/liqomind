@@ -1,0 +1,60 @@
+[EVAL-ONLY] 从 train.log 解析 env: 0 项  (/train.log)
+[EVAL-ONLY] ckpt 内无 tabby_env（用 train.log 的 0 项）
+[EVAL-ONLY] ckpt step=152000  keys=883
+[LIBRARY-BASE] 生产本体按路径载入：data-disk/V8_PKG/code/SNAP_V7OPT/cascade_memory_fast_base.py
+[MX-WIRE] trainer_module=tabby8_het_train  pool_kind=het5  (recorded because a wrong trainer/pool pairing is otherwise invisible in the logs)
+[T0] 实例几何: dim=768 heads=12 HD=64 ffn_ratio=0.5 n_experts=5
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[MX] read=mem+win localwin=512 win_da=384 ffn_h=376 mem=MemTS
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MEM-CLASS] ★MemTS 生效（V9 最终方案：金字塔单路+学生 h=1066 nc=16 heads=12）
+[PYR] active P=8 TABBY_PYR=None levels_formula=ceil(log_P(ceil(T/chunk)))+1 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[NU] ★非均匀宽度 [384, 0, 0, 725, 0] ⇒ 槽0=ExWinW(384) 槽3=ExGLUW(725)
+[MX-POOL] block0 pool classes = ExWinW,ExRetSlot,ExConv,ExGLUW,ExId
+[EVAL-ONLY] mx_build.wire(arm=A2, layers=12, pool=het5, ring=1) + construct(dim=768, heads=12)
+[EVAL-ONLY] missing=0 unexpected=0
+[EVAL-ONLY] （model 无 .tf 属性，tf_measured 仅记录）
+[EVAL-ONLY] monitor_state 复原跳过: RuntimeError('Error(s) in loading state_dict for MetricEvolution:\n\tMissing key(s) in state_dict: "metric_g", "_step_buf", "info_curvature.0.weight", "info_curvature.0.bias", "info_curvature.2.weight", "info_curvature.2.bias". \n\tUnexpected key(s) in state_dict: "kraus_weight", "normal_threshold", "terminate_threshold", "burn_in", "max_kraus_weight". ')
+[EVAL-ONLY] ★复原 tau=0.5446717143058777 tf=0.35893434286117554
+[SINPOS] active=False  raw TABBY_SINPOS="'0'"
+[WIN-C] impl=chunk backend=fused C=256(env=None) nk=3 每query搬key=768 并集=767 效率=66.8% 窗口=512 T=4096 走分块=True module_file=data-disk/V8_PKG/code/SNAP_V7OPT/local_softmax.py
+[WIN-F] ★fused 生效：EFFICIENT_ATTENTION 已接受本形状（B=8 H*nc=192 C=256 S=768 hd=32 T=4096）⇒ 窗口段走融合核
+[TOPK] active k=3 N=5 mode=mask 语义=掩码插在最后一次归一化之后、与专家输出相乘之前 · 保留专家数均值=3.00 module_file=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+/root/miniconda3/lib/python3.12/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+[BBC] active=False  raw TABBY_BBC_FFN="'0'"  mode=ffn_only  module=data-disk/V8_PKG/code/SNAP_V7OPT/tabby8_pool_mx.py
+[EVAL-ONLY] eval_dyn=0 (training-protocol, 4096): CE=4.149482 PPL=63.4011
+[EVAL-DYN] eval_dyn=3 全 EOS 前缀对照：tail = 全 50256（零语义）
+[EVAL-ONLY] eval_dyn=3 (all-EOS prefix, 4608 w/ 511 x 50256): CE=4.994725 PPL=147.6323
+[EVAL-ONLY] DELTA (dyn3 - dyn0) = +0.845243

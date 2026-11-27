@@ -1,0 +1,44 @@
+{
+ "_notes": {
+  "audit20.py": "2026-11-19: \u00a71 \u6539\u5199\u540e\uff0c\u6458\u8981\u7684 17 \u4e2a\u6570\u5168\u90e8\u4ecd\u80fd\u5728\u6b63\u6587\u627e\u5230\uff0c\u4f46\u539f\u5148\u4e3a\u300c\u6458\u8981\u6570\u672a\u5728\u6b63\u6587\u91cd\u590d\u300d\u51c6\u5907\u7684\u90a3\u6761\u68c0\u67e5\u5206\u652f\u4e0d\u518d\u4ea7\u751f\u6761\u76ee\uff08\u8be5\u7ec4\u4e3a\u7a7a\uff09\uff0c\u68c0\u67e5\u6570 13 -> 12\u3002\u5185\u5bb9\u672a\u51cf\uff0c\u662f\u5206\u652f\u4e3a\u7a7a\u3002",
+  "audit30.py": "2026-11-17: the theory paper now points at the empirical paper's Appendix F.9 instead of a \u00a7-number for the six observations, so one of the nine cross-paper section citations became an appendix citation. 36 -> 32 checks: one fewer loop iteration, and the appendix-resolving leg of audit30 covers the new form."
+ },
+ "counts": {
+  "audit.py": 95,
+  "audit10.py": 28,
+  "audit11.py": 16,
+  "audit12.py": 19,
+  "audit13.py": 29,
+  "audit14.py": 11,
+  "audit15.py": 8,
+  "audit16.py": 18,
+  "audit17.py": 3,
+  "audit18.py": 26,
+  "audit19.py": 9,
+  "audit2.py": 57,
+  "audit20.py": 12,
+  "audit21.py": 21,
+  "audit22.py": 19,
+  "audit23.py": 7,
+  "audit24.py": 33,
+  "audit25.py": 14,
+  "audit26.py": 13,
+  "audit27.py": 26,
+  "audit28.py": 7,
+  "audit29.py": 36,
+  "audit3.py": 34,
+  "audit30.py": 28,
+  "audit31.py": 67,
+  "audit4.py": 52,
+  "audit5.py": 130,
+  "audit6.py": 45,
+  "audit7.py": 55,
+  "audit8.py": 8,
+  "audit9.py": 46,
+  "verify_shares.py": 0
+ },
+ "notes": {
+  "audit20.py": "14 -> 13: the abstract no longer states a bare margin, so one fewer nats value needs the protocol-context probe"
+ },
+ "total": 995
+}

@@ -1,0 +1,10 @@
+# het vs dense GPT-2 at matched depth, width and parameter count
+# source: MAIN_PAPER §4.3.3 "Data-point-by-point: het vs gpt2"
+# both arms prefix-free (dyn0); 1 epoch except the 532M/842M anchors
+# columns: params_m,het_ce,gpt2_ce,margin_nats,note
+params_m,het_ce,gpt2_ce,margin_nats,note
+48,4.1120,4.7032,0.5912,"512x12x8; params within 0.03%; cleanest match"
+400,3.7461,4.2228,0.4767,"gpt2 = GPT2_V60_400M, dim=1024 layers=23 heads=16, 55,272 steps; its own record g400_result.json gives final_eval_ce = 4.222841"
+532,3.6782,4.4855,0.8073,"1280x24; params exact; both to 55,272 steps; largest and most reliable gap"
+842,3.6324,3.9666,0.3342,"1536x28; params 842.1M vs 842.0M; gpt2 needed grad-ckpt and batch 2"
+124,3.8804,3.9741,0.0937,"672x16x12 vs gpt2 768x12; the b4 S2 arm comparison in §4.15.5"

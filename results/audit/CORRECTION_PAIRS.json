@@ -1,0 +1,333 @@
+{
+  "_doc": "Every correction that changed something a reader can see. 'stale' values must not appear in either manuscript except in the ledgers that record corrections by design; 'current' values must appear. Adding a correction here is what makes it propagate: audit67 fails until the stale value is gone everywhere.  A stale marker must be distinctive enough to identify the claim: '3.923' collides with 3.923922 and 3.9233, and 'not run' is ordinary prose, so neither belongs here --- the claim they guarded is already gated by verify_paper.py's withdrawn-phrase list.  A ratio gate was drafted and dropped: once the 97.4% sentence was corrected, the paper contains no prose ratio that states both operands, so such a gate could only ever pass vacuously --- and audit50 forbids a gate that matches nothing. The 97.4% entry below is what keeps it from returning.  A pair may carry an empty 'stale' list; that registers a statement that must exist rather than a value that must be gone --- the two-ruler note is one of those.  Every stale/current string is compared after collapsing whitespace, because a line break inside a phrase has fooled a literal comparison four times in this session alone.  Comparison strips markdown emphasis as well as collapsing whitespace: the third copy of the ten-to-twelve module correction read 'the **ten** modules', which differs from the registered 'ten modules' by two asterisks and so survived a full pass of this gate. A stale marker must be written in the form the manuscript actually uses, but the comparison must not depend on it.",
+  "pairs": [
+    {
+      "id": "step-endpoint",
+      "what": "the het 2.49B arm's endpoint",
+      "stale": [
+        "148,000"
+      ],
+      "current": [
+        "152,000"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md",
+        "results/audit/CORRECTION_PAIRS.json"
+      ],
+      "allow_flagged_stale": true,
+      "note": "148,000 is now deliberately present **once in each copy**, inside the sentence that identifies it as a stale schedule note: English has had that sentence since the correction, and the Chinese copy gained it in round 49 when a numeric-coverage check found it was absent. The stale marker being quoted as history is the point, so the gate must allow exactly this occurrence."
+    },
+    {
+      "id": "step-ratio",
+      "what": "97.4% of the budget",
+      "stale": [
+        "97.4%"
+      ],
+      "current": [
+        "152,000"
+      ],
+      "except_in": []
+    },
+    {
+      "id": "reversal-phrase",
+      "what": "the withdrawn reversal claim",
+      "stale": [
+        "apparent reversal",
+        "the reversal",
+        "appears to reverse"
+      ],
+      "current": [
+        "a same-protocol\ncomparison, and it **does not reverse**"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md",
+        "verify/verify_paper.py"
+      ]
+    },
+    {
+      "id": "abstract-2p49b",
+      "what": "the abstract's 2.49B sentence",
+      "stale": [
+        "grows with budget rather",
+        "增长而不是反转",
+        "the advantage does not shrink with budget",
+        "优势并不反转",
+        "so it does not reverse",
+        "位于 2.49B 处并不反转"
+      ],
+      "current": [
+        "a same-protocol\ncomparison, and it **does not reverse**"
+      ],
+      "except_in": [],
+      "note": "Careful reading matters here. The paper has two different statements that look alike: (a) the het-vs-dense margin on the SAME protocol, which is 0.18 at 2.49B and does not reverse; and (b) the het-INTERNAL ranking, which does flip with protocol. An earlier correction in this session conflated them and briefly removed a true statement. The wording above keeps (a) and leaves the flip to §4.16.1 where it belongs."
+    },
+    {
+      "id": "rung-label-532",
+      "what": "the rung called 600M",
+      "stale": [
+        "600M"
+      ],
+      "current": [
+        "532M"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "rung-label-842",
+      "what": "the rung called 1B",
+      "stale": [
+        "793.5M"
+      ],
+      "current": [
+        "842M"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "egroup-baseline",
+      "what": "the E-group baseline size",
+      "stale": [
+        "52M arms"
+      ],
+      "current": [
+        "70.1M"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "sampling-step-4",
+      "what": "the fourth trajectory sampling point",
+      "stale": [
+        "145,477"
+      ],
+      "current": [
+        "146,000"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md",
+        "results/audit/CORRECTION_PAIRS.json"
+      ]
+    },
+    {
+      "id": "best-reading-step",
+      "what": "the step of the best last-10k reading",
+      "stale": [
+        "146,714"
+      ],
+      "current": [],
+      "except_in": []
+    },
+    {
+      "id": "stopped-short",
+      "what": "the claim that the arm stopped early",
+      "stale": [
+        "stopped 4,000 steps short",
+        "少跑了 4,000 步"
+      ],
+      "current": [],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "two-rulers",
+      "what": "the same arm reading differently on two exams",
+      "stale": [],
+      "current": [
+        "The dense control reads differently on the two kinds of ruler",
+        "稠密对照在两类尺子上读数不同"
+      ],
+      "except_in": []
+    },
+    {
+      "id": "rp-table-columns",
+      "what": "the read-out diagnostic table in 4.7.1",
+      "stale": [
+        "read-out magnitude before normalization",
+        "anisotropy of the student"
+      ],
+      "current": [
+        "results/state_gain_trajectory_RpB.json"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md",
+        "results/audit/CORRECTION_PAIRS.json"
+      ]
+    },
+    {
+      "id": "rp-table-steps",
+      "what": "the percentages of the run at which the table samples",
+      "stale": [
+        "15%, 30%, 52% and 98% of the run"
+      ],
+      "current": [
+        "14%, 29%, 51% and 96% of the run"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "module-count",
+      "what": "how many modules code/SNAP_V7OPT holds",
+      "stale": [
+        "twelve modules",
+        "十二个模块",
+        "ten modules",
+        "十个模块"
+      ],
+      "current": [
+        "thirteen modules",
+        "十三"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md",
+        "AUDIT_SELF_DEFECTS.md"
+      ],
+      "note": " Round 56 added a thirteenth file: `cascade_memory.py`, which `cascade_memory_fast.py` imports for `EPS = 1e-6`. Without it `tabby8_pool_mx.py` could not be imported at all, so the shipped code could not build the model it documents."
+    },
+    {
+      "id": "final-ce-disambiguation",
+      "what": "the log's Final CE against the evaluated CE",
+      "stale": [],
+      "current": [
+        "the\n**training** cross-entropy on the batch it last saw",
+        "训练**交叉熵"
+      ],
+      "except_in": []
+    },
+    {
+      "id": "pending-reference",
+      "what": "§4.13's claim that §4.16 marks a measurement pending",
+      "stale": [
+        "§4.16 marks as pending",
+        "§4.16 标记为待办"
+      ],
+      "current": [
+        "the\nmatched comparison is the one §4.7's four-cell table supplies"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "p3-n-scan",
+      "what": "P3's N-dependence: whether the three arms were run",
+      "stale": [
+        "only N = 5 has been tested at scale",
+        "只有 N = 5 在大规模上被测试过"
+      ],
+      "current": [
+        "0.334506",
+        "0.340224",
+        "0.340417"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "p3-uniform-fit",
+      "what": "whether the midpoint formula fits all three N points",
+      "stale": [
+        "so what is unconfirmed is the formula's reach beyond that range",
+        "所以未确认的是公式在那个范围之外的适用性"
+      ],
+      "current": [
+        "do not fit the formula uniformly",
+        "并不一致地符合公式"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "two-segment-disclosure",
+      "what": "where the two-segment stream construction is disclosed",
+      "stale": [],
+      "current": [
+        "What this stream is not",
+        "这条流不是什么"
+      ],
+      "except_in": []
+    },
+    {
+      "id": "routing-law-in-conclusion",
+      "what": "the conclusion must deliver the fourth contribution",
+      "stale": [],
+      "current": [
+        "The routing law is the contribution that generalises furthest",
+        "路由律是推广得最远"
+      ],
+      "except_in": []
+    },
+    {
+      "id": "zh-matched-measurement",
+      "what": "the Chinese conclusion's denial that the matched measurement exists",
+      "stale": [
+        "匹配步数测量并不存在",
+        "已列入计划但未运行"
+      ],
+      "current": [
+        "匹配步数的测量现在已经存在"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    },
+    {
+      "id": "monotone-wording",
+      "what": "whether the read-out drift is monotone all the way to the endpoint",
+      "stale": [
+        "is real and monotone",
+        "是真实且单调的"
+      ],
+      "current": [
+        "rises steadily to step 146,000",
+        "一直上升到第 146,000 步"
+      ],
+      "except_in": [
+        "CORRECTION_LEDGER.md",
+        "AUDIT_LEDGER.md",
+        "AUDIT_REPORT.md"
+      ]
+    }
+  ],
+  "_tried": {
+    "ledger-auto-extraction": "Deriving (stale,current) pairs automatically from AUDIT_LEDGER.md's 改前/改后 columns was attempted twice and abandoned. The columns are prose, not tuples: a 改前 cell routinely states the CORRECT value while explaining what was wrong with the reasoning around it, so 'value in 改前 and value in 改后 are different' does not mean 'the 改前 value is stale'. The last attempt produced 214 candidates of which every sampled one was a false positive. What does work is narrower and is what audit73 does: the ledger's quoted before-text must not reappear, and the pairs below are curated by hand."
+  }
+}

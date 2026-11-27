@@ -1,0 +1,18 @@
+{
+ "macro_acc": 0.890125,
+ "per_task": {
+  "adjunct_island": 0.782,
+  "anaphor_gender_agreement": 0.908,
+  "determiner_noun_agreement_1": 0.971,
+  "irregular_past_participle_adjectives": 0.92,
+  "passive_1": 0.86,
+  "principle_A_case_1": 1.0,
+  "regular_plural_subject_verb_agreement_1": 0.869,
+  "wh_questions_object_gap": 0.811
+ },
+ "ckpt": "/root/EXAM/cur_C_HET_NOPREFIX.pt",
+ "ckpt_md5": "2040e3cd9a4e25a0a6fe3d9682909827",
+ "tau": 0.5346246063709259,
+ "subtasks_used": 8,
+ "subtasks_total": 67
+}

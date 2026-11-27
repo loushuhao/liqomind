@@ -1,0 +1,20 @@
+LIQOMIND — licensing
+
+TEXT AND FIGURES (paper/, results/, data/*.md, docs/)
+    Creative Commons Attribution 4.0 International (CC BY 4.0)
+    https://creativecommons.org/licenses/by/4.0/
+    You may share and adapt for any purpose, including commercially, provided
+    you give appropriate credit.
+
+CODE (code/, launch/)
+    Apache License 2.0
+    https://www.apache.org/licenses/LICENSE-2.0
+    Provided "AS IS", without warranties or conditions of any kind.
+
+CORPORA
+    Not redistributed. FineWeb is distributed by HuggingFace under its own
+    terms; see https://huggingface.co/datasets/HuggingFaceFW/fineweb
+
+Attribution requests for the text and figures:
+    Lou, Shuhao. "LiqoMind: A Trace-Preserving Router Beats Matched Dense
+    Transformers." Preprint, 2026.

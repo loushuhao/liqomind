@@ -1,0 +1,25 @@
+# LIQOMIND slot-replacement ablation, 14 arms run / 13 tabulated
+# ★ PROVISIONAL: these readings could not be re-derived from the released data
+#   centre for v-this-release. The 13 E-group arms are present on the centre but
+#   their stored per-1k evaluations settle about 0.07 lower in absolute terms
+#   (baseline 5.8081 vs 5.8805 here), with the same ordering and nearly the same
+#   deltas (A3b +0.199 vs +0.189; A4b +0.011 vs +0.014). The four B-group arms
+#   have no directory on the centre. The ordering, not the absolute column, is
+#   what §4.6 relies on. See MAIN_PAPER §4.6 "Provenance status of this table".
+# derived from: MAIN_PAPER §4.6 (the paper is the only stored form of these
+#   readings; this CSV is a transcription, not an independent measurement)
+# delta = ce - ce(E_BASE2); computed from the printed columns, not copied
+arm,replacement,ce,delta
+E_BASE2,--- (baseline),5.8805,
+A7,slot1->ExRetSlot,5.8731,-0.0070
+A6,slot0->ExRetSlot,5.878,-0.0030
+A2b,slot1->ExId,5.8809,0.0000
+A1b,slot0->ExId,5.8848,0.0040
+A4b,slot3->ExId,5.894,0.0140
+B2b,only slot2 (ExConv),5.897,0.0170
+A8,slot2->ExRetSlot,6.0635,0.1830
+A3b,slot2->ExId,6.0697,0.1890
+B4,only slot0,6.0732,0.1930
+B1b,only slot3,6.0931,0.2130
+B3b,only slot4,6.0946,0.2140
+B5,only slot3 (soft),6.096,0.2160

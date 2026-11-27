@@ -1,0 +1,14 @@
+{
+  "arm": "GPT2_V60_400M",
+  "geometry": {"dim": 1024, "layers": 23, "heads": 16, "seq": 4096, "batch": 2},
+  "params_est": 341500000,
+  "protocol": {"steps": 55272, "tokens": 452788224, "seed": 42, "schedule": "WSD"},
+  "data_md5": "4b91a25d66ac7d0aba6306d145704e78",
+  "train_ce_final": 3.98,
+  "final_eval_ce": 4.222841,
+  "final_eval_ppl": 68.227,
+  "ckpt_md5": "31bd102f17eb60b2b88df745e2eab0fb",
+  "ckpt_size": 1574845930,
+  "comparison": {"old_gpt2_400M_1024x28": 4.1365, "new_gpt2_400M_1024x23": 4.2228},
+  "note": "新配置（1024×23，符合 depth∝log(N) 规则）；旧配置 28 层是 outlier"
+}

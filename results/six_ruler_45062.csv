@@ -1,0 +1,15 @@
+# Six-ruler, both-protocol reading of one checkpoint: het, 754.9M tokens, step 45,062
+# source: VAULT_HET700_FINAL/EVAL_45062_R3.log and EVAL_45062_R4.log on the data centre.
+#   Each log prints its two protocol values as CE= lines. The four clean-ruler rows
+#   reproduce exactly from those two files (R3 4.074043 / 4.025991, R4 4.121996 /
+#   4.053506). The two cross-domain rows and the contaminated R1 row come from the
+#   arm's cross-domain log and could not be re-read from a per-ruler evaluation.
+#   An earlier version of this file called the whole table provisional; that was
+#   wrong -- the logs were in VAULT_HET700_FINAL/, not VAULT_HET700/.
+ruler,clean_for_this_arm,dyn0,dyn1,delta
+R3_big4000,TRUE,4.074043,4.025991,0.048052
+R4_seg4_4000,TRUE,4.121996,4.053506,0.068490
+R1_old4000,FALSE_CONTAMINATED,3.601537,3.528691,0.072846
+R_arxiv,TRUE,3.914202,3.781739,0.132463
+R_code,TRUE,2.919478,2.770614,0.148864
+R_pedia,TRUE,4.199001,4.107988,0.091013

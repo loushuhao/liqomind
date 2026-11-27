@@ -1,0 +1,14 @@
+# Requirements and cost for this arm. Figures come from the paper (§6.4 cost accounting,
+# README "≈8 h on one 48GB GPU"). run.sh reads this file to tell you whether your machine
+# can run the arm before it starts anything.
+name=S2 heterogeneous, 124M, 1 epoch, seed 42
+params=124498013
+min_vram_gb=24
+recommended_vram_gb=48
+hours=8
+ckpt_bytes=1753959455
+steps=27636
+tokens=452788224
+paper_section=§4.2, §4.15.5, Appendix F.5
+batch=4
+seq=4096

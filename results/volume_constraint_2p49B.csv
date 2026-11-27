@@ -1,0 +1,9 @@
+# LIQOMIND Appendix D.5: does the volume constraint move the 2.49B endpoint?
+# four arms, 152,000 steps, identical geometry/schedule/warmup/seed
+# dyn0 = prefix-free (4096); dyn1 = prefix restored (511 real preceding tokens)
+# deltas and gaps are DERIVED by verify/verify_paper.py, not tabulated here
+arm,constraint,state_at_endpoint,r3_dyn0,r3_dyn1,r4_dyn0,r4_dyn1
+R+0,none (baseline),free,3.896481,3.609779,3.923922,3.617838
+R+A,softcap at 4.0,saturates at 4.000,3.692194,3.61701,3.721446,3.625425
+R+B,projection cap,saturates at 4.000,3.685596,3.607553,3.713741,3.615331
+R+C,projection cap + spring,settles at 3.01,3.689544,3.611681,3.718004,3.619779

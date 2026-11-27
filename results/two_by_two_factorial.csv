@@ -1,0 +1,17 @@
+# LIQOMIND §4.15.1 2x2 factorial (document-shuffle pair), 4,000 held-out windows
+# effects are derived columns so a reader can verify the decomposition:
+#   training main  = A - D      inference main = A - B
+#   interaction    = A - D - B + C   (negative on a loss scale; the paper
+#                                     quotes its magnitude, 0.0488, as helping)
+#   total          = A - C
+cell,condition,arm,sequence_length,ce
+A,"trained without prefix, inference without prefix",D0_DOC,4096,3.7805
+B,"trained without prefix, inference WITH prefix",D0_DOC,4608,3.747
+C,"trained WITH prefix, inference WITH prefix",G2_HET,4608,3.6318
+D,"trained WITH prefix, inference without prefix",G2_HET,4096,3.7141
+
+derived,formula,value
+training_main,A - D,0.0664
+inference_main,A - B,0.0335
+interaction,A - D - B + C,-0.0488
+total,A - C,0.1487

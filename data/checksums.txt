@@ -1,0 +1,14 @@
+# Per-file digests and sizes for the data streams.
+#
+# Every array is int32 with a 4,097-wide row (4,096 scored positions plus the target-shift
+# column), so `payload = rows x 4097 x 4` and `file = payload + 128` for the .npy header.
+# BOTH are printed below: a size quoted against the wrong convention differs by 69,816 bytes
+# on the one-epoch stream alone, which was the state of this file before the delivery review.
+#
+# name                       rows   payload B      file B         md5 / note
+train_4096.npy              110546    1811627848    1811627976   4b91a25d66ac7d0aba6306d145704e78  (1-epoch prefix)
+fineweb_4096_2490M.npy      608000    9963904000    9963904128   37725bba1d7396b5  (2.49B extension; md5 prefix shown)
+val_4096.npy                  4000      65552000      65552128   cbb6010471a466827ed718b2b0bc0419  CONTAMINATED for 2.49B arms
+val_big_4096.npy              4000      65552000      65552128   eae966706ea2c19d8f24f4599319bcee  clean
+val_unseen_4096.npy           4000      65552000      65552128   4f8c9bd62784652b946404b0aff70e87  clean
+val_700_4096.npy              4000      65552000      65552128   c6bfa23946636db3cc09ce08dfb796e7  SUBSET of 700-set training file

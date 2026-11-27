@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper and the companion theory paper."
+title: "LiqoMind: Strong by Construction"
+abstract: >-
+  Mixture-of-Experts is widely held to trade in-distribution fit for capacity and to
+  lose to a dense transformer at matched parameters. We report a routing architecture
+  that inverts this ordering: the router is trace-preserving by construction, so it
+  needs no load-balancing auxiliary loss, and its five heterogeneous experts are
+  functional atoms rather than interchangeable clones. Across a five-size ladder
+  (48M-842M) the heterogeneous arm lowers terminal cross-entropy monotonically,
+  4.112 to 3.632, and beats dense GPT-2 controls by 0.48-0.81 nats at matched
+  parameters and tokens. At a five-fold larger token budget the advantage does not
+  reverse: it is 0.18 nats under the prefix-free protocol, a same-protocol comparison,
+  and 0.27 with the prefix restored. What the prefix-free protocol does carry is a cost
+  of 0.29-0.33 nats at that budget for a prefix-using arm, against 0.03-0.08 at one
+  epoch, and that cost is a property of the protocol *and* of how tightly the model's mid-tier
+  memory state is bounded: capping it returns the cost to 0.075-0.096 at the same budget,
+  while the native-protocol reading is unchanged to within 0.008.
+authors:
+  - family-names: Lou
+    given-names: Shuhao
+year: 2026
+version: "1.0"
+date-released: "2026-11-13"
+license: CC-BY-4.0   # text and figures; code is Apache-2.0, see LICENSE
+repository-code: "https://github.com/loushuhao/liqomind"
+# DOI is assigned by Zenodo on first deposit; drop the placeholder in when it exists.
+doi: "10.5281/zenodo.24576467"
+license: CC-BY-4.0
+type: software
+keywords:
+  - mixture-of-experts
+  - routing
+  - trace-preserving
+  - CPTP
+  - scaling law
+  - evaluation protocol

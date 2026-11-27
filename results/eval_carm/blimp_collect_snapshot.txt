@@ -1,0 +1,9 @@
+  arm                 macro  ckpt_md5
+  Rp0               0.71200  d11137caaca22ae2
+  RpA               0.65363  4fe8473e5afd342d
+  RpB               0.66325  7a5310faf1323d1b
+  RpC               0.67112  9d5e01bf24537faf
+
+  臂数 4
+  md5 全部互不相同: True
+  tau 全部互不相同: True
