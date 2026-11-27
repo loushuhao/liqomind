@@ -1,7 +1,8 @@
 # Keep line endings stable across platforms for the scripts and the data tables.
 *.sh   text eol=lf
 *.py   text eol=lf
-*.csv  text eol=lf
+# *.csv is deliberately absent: the three CRLF data tables under results/ are shipped
+# byte-for-byte, and a text rule would rewrite their line endings on checkout.
 *.jsonl text eol=lf
 *.md   text eol=lf
 *.pdf  binary
