@@ -5,8 +5,8 @@ the measurement that makes "each expert does its own kind of work" checkable rat
 
 | file | bytes | md5 | what it is |
 |:--|--:|:--|:--|
-| `EXPERT_MARGINAL_TABLE.md` | 2,210 | `30017f6bb2c19ab8d437d384cda238de` | the per-expert table with the two measurement conventions side by side |
-| `EXPERT_MARGINAL_CROSSSIZE.md` | 2,578 | `06d32eee5a88d0b2e5660e3cc3a07777` | the same quantity at 48M, set against 124M |
+| `EXPERT_MARGINAL_TABLE.md` | 2,234 | `30017f6bb2c19ab8d437d384cda238de` | the per-expert table with the two measurement conventions side by side |
+| `EXPERT_MARGINAL_CROSSSIZE.md` | 2,610 | `06d32eee5a88d0b2e5660e3cc3a07777` | the same quantity at 48M, set against 124M |
 | `margins.csv` | --- | --- | machine-readable form of the same numbers |
 
 Source: `ORDERS/EXPERT_MARGINAL_{TABLE,CROSSSIZE}.md` on the data centre, copied 2026-11-14.
