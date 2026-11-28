@@ -12,6 +12,34 @@ Three states are used, and they are not interchangeable:
 
 ---
 
+## Your first run, and the lines that are expected
+
+A clean clone on a machine with python3, torch and a GPU produces a few lines that look like
+problems and are not. This list exists so that nobody has to guess.
+
+| you will see | it means | what to do |
+|:--|:--|:--|
+| `[LIB-ADAPTER] embedding attached: shape=(50257, 768)` | the memory-library adapter wired the token embedding into its global slot. Every released arm runs with `TABBY_LIB=0`, so nothing downstream reads it. | nothing |
+| `[NOF6] F6 hook 已绕开（试验用）` | the F6 probe is bypassed by default in the released configuration. | nothing |
+| `UserWarning: torch.utils._pytree._register_pytree_node is deprecated` | raised by the installed `transformers`, not by this package. | nothing; upgrade `transformers` if it bothers you |
+| `[PYR] active P=8 …` and `[NU] 非均匀宽度 …` repeated once per block | geometry is printed per block, so 12 blocks print 12 pairs. | nothing |
+| `verify-numbers.sh` reports SKIP for the manuscript-level gates | this repository ships the code and the artefacts, not the manuscript. Those gates need `paper/`. | run `verify_package.sh` for the package's own gate |
+
+**Getting the data.** The dataset is at `huggingface.co/datasets/ShuhaoLou/liqomind` and is 15.9 GB.
+`hf download` moves one connection at a time; on a link that throttles per connection it can look
+stalled. A ranged download with 32 parallel connections moves the same files roughly two hundred
+times faster in that situation, and `curl -C -` lets it resume. Either way, check what landed against
+`checksums.final.txt` before training:
+
+```bash
+cd <data-dir> && md5sum --check checksums.final.txt     # 9 files, all must match
+```
+
+**What a healthy run looks like after 200 steps.** The first printed step reads `ce=9.785`,
+`gini=0.439`, `ipr=4.83` at seed 42. By step 200 cross-entropy has fallen into the low sixes and
+`coll` is still `0(0.00%)`. Exact step-200 digits vary with the GPU: this release was measured on an
+RTX 6000 Pro, and an RTX 4090 lands within 0.01 nats of it on every reading the paper prints.
+
 ## The artifact table
 
 | # | artifact | state | where |

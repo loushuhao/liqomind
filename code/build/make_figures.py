@@ -307,8 +307,12 @@ def main():
     check = '--check' in sys.argv
     os.makedirs(FIGS, exist_ok=True)
     print('  writing vector figures to paper/figs/')
+    # fig6 (prior ordering versus measured usage) is not embedded in the paper: the
+    # same readings are carried by Table 2 and by the prose of the section that
+    # discusses them. The function is kept so the figure can be regenerated on
+    # request, but it is not written by default.
     ok = all([fig1(check), fig2(check), fig5(check), fig3_fig4(check),
-              fig6(check), figD1(check)])
+              figD1(check)])
     print('  %s' % ('all figures written with no overlap' if ok else 'OVERLAP OR WRITE FAILURE'))
     return 0 if ok else 1
 
