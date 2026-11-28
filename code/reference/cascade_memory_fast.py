@@ -168,7 +168,23 @@ def _load_base_class():
         except Exception as ex:
             print('[LIBRARY-BASE] 候选 %s 载入失败：%r' % (c, ex), flush=True)
     raise ImportError('[LIBRARY] 找不到生产本体 cascade_memory_fast.py；请把生产件放到 stage 目录下的 cascade_memory_fast_base.py，或设 TABBY_LIB_BASE=<路径>')
-_ProdCascadePondMemory = _load_base_class()
+class _LazyProd:
+    """The production build is not redistributed, so resolving it at import time would make this
+    module unusable for everything else it carries (the N2 geometry helpers, the facade, the state
+    adapters). Resolve on first use instead: importing this module always succeeds, and asking for
+    the production class is what raises when the build is absent."""
+    _cls = None
+    @classmethod
+    def _resolve(cls):
+        if cls._cls is None:
+            cls._cls = _load_base_class()
+        return cls._cls
+    def __call__(self, *a, **k):
+        return self._resolve()(*a, **k)
+    def __getattr__(self, name):
+        return getattr(self._resolve(), name)
+
+_ProdCascadePondMemory = _LazyProd()
 
 class _LibFacade(types.ModuleType):
 
