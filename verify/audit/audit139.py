@@ -1075,7 +1075,7 @@ try:
                        io.open(os.path.join(ROOT, '..', 'lhe', 'paper', 'THEORY_FINAL.md'), encoding='utf-8').read()))
     _secs_for = {'': _secs26, '../lhe/': _secs26_th}
     _bad26 = []
-    # 台账与清单类（AUDIT_LEDGER / SPOTCHECK_LEDGER / PUBLIC_UPLOAD / PLANNED_EXPERIMENTS）以历史记录身份保留旧编号；
+    # 记录与清单类（AUDIT_LEDGER / SPOTCHECK_LEDGER / PUBLIC_UPLOAD / PLANNED_EXPERIMENTS）以历史记录身份保留旧编号；
     # RELEASE_MANIFEST 同时描述两个仓，跨篇引用是它的设计，均不在此列；
     # 面向读者的文档必须与当前编号一致。
     _roots26 = [('', ('MODEL_CARD.md', 'README.md', 'DEPOSIT.md', 'RELEASE_ASSETS.md', 'DATA_SOURCES.md',

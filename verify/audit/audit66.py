@@ -37,7 +37,7 @@ for label, doc in (('EN', EN), ('ZH', ZH)):
     ck('%s states the 152,000 endpoint' % label, bool(re.search(r'152,000|152 000', doc)), '')
 ck('the paper says the arm was archived at step_152000', 'step_152000' in EN, '')
 
-# 4. 台账里的旧前提必须留下被推翻的记录
+# 4. 记录里的旧前提必须留下被推翻的记录
 L=io.open(os.path.join(ROOT,'AUDIT_LEDGER.md'),encoding='utf-8').read()
 ck('the ledger records that the 97.4% premise was overturned',
    '本条前提已推翻' in L, 'no overturned record')

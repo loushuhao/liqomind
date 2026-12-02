@@ -45,7 +45,7 @@ tot = re.search(r'\| total \| (\d+) \|', rep)
 ck('the report prints a total', bool(tot), 'no total row')
 if tot:
     objs += 1
-    # 本仓之外并入的那道检查（理论篇的跨篇引用）也在台账里，行和必须把它算进来
+    # 本仓之外并入的那道检查（理论篇的跨篇引用）也在记录里，行和必须把它算进来
     rows = sum(int(m.group(2)) for m in re.finditer(r'\| `(audit\d*\.py|verify_shares\.py|verify_theory_xrefs\.py)` \| (\d+) \|', rep))
     # 有的 pass 在缺依赖的机器上会 SKIP 并跑 0 条（verify_shares 需要 torch），报告仍按全量计。
     # 因此允许"行和 − 总数"等于报告里那些在别处可跳过的 pass 之和；这里只要求差额不为负。

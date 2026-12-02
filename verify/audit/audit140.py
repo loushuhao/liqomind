@@ -15,19 +15,20 @@ transient condition, and a check that fails on it would be suppressed within a w
 """
 import io, os, re, sys
 
+_ZONE_ROOT = os.environ.get('LIQO_ZONE_ROOT', '')
 ROOT = os.environ.get('LIQO_AUDIT_ROOT', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 ZONES = {
-    'liqomind': os.path.join(ROOT, '..', '..', '..', '..', '..', 'Volumes', 'SuperNova', 'supernova',
-                             'v5000', '交付区', 'github', 'liqomind'),
-    'lhe': os.path.join(ROOT, '..', '..', '..', '..', '..', 'Volumes', 'SuperNova', 'supernova',
-                        'v5000', '交付区', 'github', 'lhe'),
+    # The delivery zone is an external volume that is not part of this repository. It is
+    # supplied through LIQO_ZONE_ROOT when present; otherwise the check skips (see below).
+    'liqomind': os.path.join(_ZONE_ROOT, '交付区', 'github', 'liqomind'),
+    'lhe': os.path.join(_ZONE_ROOT, '交付区', 'github', 'lhe'),
 }
 ZONES = {k: os.path.abspath(v) for k, v in ZONES.items()}
 
-# 共享盘不在时，stat() 一个 /Volumes/<name>/... 路径会触发 macOS 的自动挂载并**阻塞**
-# （第 165 轮实测：进程挂住不返回）。所以先看 /Volumes 的目录项，不 stat 路径本身。
+# stat() on a path under an unmounted volume triggers macOS automount and blocks.
+# Observed in pass 165: the process hangs. So list the volume root instead of stat-ing a path.
 def _share_present():
-    # 挂载点可能仍在 /Volumes 里、目录也能列，但写入会落在 SMB 超时上（实测：listdir 5.5 s
+    # A mount point can still be listed while writes hit an SMB timeout (listdir, 5.5 s
     # 返回，写文件一律 ETIMEDOUT）。探针必须写一个临时文件，而不是 stat 一个目录。
     import subprocess, sys
     script = (
@@ -121,9 +122,8 @@ for repo, zone in ZONES.items():
     else:
         objs += 0  # 本轮跳过，不记为通过
 
-# ---------- 论文区：四份稿子与账本，必须与仓库逐字节相同 ----------
-PAPER_ZONE = os.path.abspath(os.path.join(ROOT, '..', '..', '..', '..', '..', 'Volumes', 'SuperNova',
-                                          'supernova', 'v5000', '交付区', '论文'))
+# ---------- paper zone: the four manuscripts and the ledgers, byte-identical to the repo ----------
+PAPER_ZONE = os.path.join(_ZONE_ROOT, '交付区', '论文')
 PAPER_MAP = [
     ('paper/MAIN_PAPER_FINAL.md', 'MAIN_PAPER_FINAL.md'),
     ('paper/MAIN_PAPER_ZH.md', 'MAIN_PAPER_ZH.md'),

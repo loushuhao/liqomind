@@ -21,14 +21,14 @@ def ck(n,c,d=''):
 
 ck('the ledger ships', os.path.exists(LED), '')
 T=io.open(LED,encoding='utf-8').read()
-# 台账里有多个表格区块（主台账五列、开放项三列）；只取主台账那一段
+# 记录里有多个表格区块（主记录五列、开放项三列）；只取主记录那一段
 _main=T.find('| # | 瑕疵 | 严重性 | 改前 | 改后 |')
 _end=T.find('\n## ', _main+10)
 _block=T[_main:_end if _end>0 else len(T)]
 rows=[l for l in _block.split('\n') if re.match(r'^\| \d+ \|', l)]
 
 def _cells(line):
-    """按未转义的竖线切单元格；台账的"改前"列里出现过 `\\|` 这样的代码片段。"""
+    """按未转义的竖线切单元格；记录的"改前"列里出现过 `\\|` 这样的代码片段。"""
     body=line.strip()
     if body.startswith('|'): body=body[1:]
     if body.endswith('|'): body=body[:-1]
@@ -61,7 +61,7 @@ for l in rows:
     if not any(cells[2].startswith(x) for x in LEVELS): bad_level.append((cells[0], cells[2][:12]))
 ck('every row has five columns', not bad_shape, str(bad_shape[:5]))
 ck('every row states what was done', not empty_after, str(empty_after[:5]))
-# 严重性是主台账的列；开放项表没有这一列，因此只对五列行生效
+# 严重性是主记录的列；开放项表没有这一列，因此只对五列行生效
 ck('every severity is one of the declared levels', not bad_level, str(bad_level[:5]))
 
 # 3. 核心：改前引文不得回到论文

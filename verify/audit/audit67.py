@@ -15,7 +15,7 @@ ROOT=os.environ.get('LIQO_AUDIT_ROOT', os.path.dirname(os.path.dirname(os.path.d
 PAIRS=os.path.join(ROOT,'results/audit/CORRECTION_PAIRS.json')
 _en=io.open(os.path.join(ROOT,'paper/MAIN_PAPER_FINAL.md'),encoding='utf-8').read()
 _zh=io.open(os.path.join(ROOT,'paper/MAIN_PAPER_ZH.md'),encoding='utf-8').read()
-# 换行会切断短语；比较前统一压平空白（本会话已因此误判四次）。
+# 换行会切断短语；比较前统一压平空白（本轮修订已因此误判四次）。
 # 同样地，markdown 强调符号会把短语切断："the **ten** modules" 与登记的 "ten modules"
 # 差了两个星号，于是那条修正的第三份拷贝在第 29 轮才被发现。所以两侧都先去掉强调符号。
 def _norm(t):
@@ -56,7 +56,7 @@ for pr in pairs:
         in_zh = _c in ZH
         ck('%s: %r is present in at least one manuscript' % (pid, cur), in_en or in_zh, 'neither')
 
-# 台账必须与清单同构：清单里的每一条都要能在台账里找到对应文字
+# 记录必须与清单同构：清单里的每一条都要能在记录里找到对应文字
 LED=io.open(os.path.join(ROOT,'CORRECTION_LEDGER.md'),encoding='utf-8').read()
 ck('the ledger and the pair list are describing the same corrections',
    len(pairs) <= LED.count('|') // 6 + 20, 'ledger rows %d' % (LED.count('|') // 6))

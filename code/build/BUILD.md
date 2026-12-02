@@ -72,7 +72,8 @@ consequence (undefined references), but only if the rebuild directory has every 
 
 ## The three language bands that do not transfer
 
-`verify_language.py` applies the Nature-super-skill's eleven 370-paper medians. Eight of
+`verify_language.py` applies eleven prose metrics whose reference bands come from a
+370-paper corpus study. Eight of
 them are meaningful for this manuscript and pass. Three are calibrated on biology prose
 and are reported but not failed:
 
@@ -80,7 +81,7 @@ and are reported but not failed:
 |:--|--:|:--|
 | word length 5.2-5.8 chars | 4.85 / 4.71 | ML vocabulary is short: `CE`, `MoE`, `tf`, `ipr`, `arm`, `run`, `step` |
 | conjunctions 39-51 /1000 | 60.7 / 58.0 | the regex counts `that` and `which`, which are relative-clause markers here; excluding them gives 44.9, mid-band |
-| type-token ratio 0.20-0.36 | 0.15 / 0.21 | TTR is length-dependent: the same text gives 0.358 over its first 2,000 words and 0.148 over 15,803, which is the skill's own median paper length |
+| type-token ratio 0.20-0.36 | 0.15 / 0.21 | TTR is length-dependent: the same text gives 0.358 over its first 2,000 words and 0.148 over 15,803, which is the reference corpus's median paper length |
 
 The tool distinguishes these from a real failure (a banned word, out-of-band hedges or
 transitions) and exits non-zero only for the latter. Inserting `novel` into the abstract
