@@ -73,7 +73,7 @@ ck('the public-upload table ships', os.path.exists(PU), '')
 if os.path.exists(PU):
     T=io.open(PU,encoding='utf-8').read()
     ck('it uses the three states', all(w in T for w in ('shipped','archive','absent')), '')
-    ck('it names the checkpoint as not shipped', 'supernova' in T, '')
+    ck('it names the checkpoint as archive-only', 'archive' in T and '检查点' in T, '')
     ck('it records the expected step rate', '0.6' in T or '0.831' in T or '0.6--0.9' in T, '')
     ck('it names the one absent artifact', 'absent' in T and '中途检查点' in T, '')
     ck('the theory package ships it too',

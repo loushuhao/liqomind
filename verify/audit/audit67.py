@@ -15,7 +15,7 @@ ROOT=os.environ.get('LIQO_AUDIT_ROOT', os.path.dirname(os.path.dirname(os.path.d
 PAIRS=os.path.join(ROOT,'results/audit/CORRECTION_PAIRS.json')
 _en=io.open(os.path.join(ROOT,'paper/MAIN_PAPER_FINAL.md'),encoding='utf-8').read()
 _zh=io.open(os.path.join(ROOT,'paper/MAIN_PAPER_ZH.md'),encoding='utf-8').read()
-# 换行会切断短语；比较前统一压平空白（本轮修订已因此误判四次）。
+# 换行会切断短语；比较前统一压平空白（此前已因此误判四次）。
 # 同样地，markdown 强调符号会把短语切断："the **ten** modules" 与登记的 "ten modules"
 # 差了两个星号，于是那条修正的第三份拷贝在第 29 轮才被发现。所以两侧都先去掉强调符号。
 def _norm(t):

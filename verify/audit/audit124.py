@@ -122,7 +122,7 @@ hits=[]
 for f in _b:
     t=io.open(os.path.join(REF,f),encoding='utf-8').read()
     if MARK.search(t): hits.append(f)
-ck('the readable edition carries no boss-instruction markers', not hits, str(hits))
+ck('the readable edition carries no process markers', not hits, str(hits))
 
 # 行数下降必须真实发生
 na=sum(lines(os.path.join(SRC,f)) for f in _a); nb=sum(lines(os.path.join(REF,f)) for f in _b)

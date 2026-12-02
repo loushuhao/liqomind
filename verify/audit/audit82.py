@@ -29,7 +29,7 @@ ck('the two are within a factor of three in length',
    max(len(SE),len(SZ)) / max(1,min(len(SE),len(SZ))) < 3.0, 'EN %d ｜ ZH %d' % (len(SE),len(SZ)))
 
 # 两份都必须携带的具体事实
-FACTS=['MD5SUMS','supernova','accept.sh','SOURCE.md','37725bba','4b91a25d']
+FACTS=['MD5SUMS','archive','accept.sh','SOURCE.md','37725bba','4b91a25d']
 for f in FACTS:
     ck('both copies name %r in the availability section' % f, f in SE and f in SZ,
        'EN=%s ZH=%s' % (f in SE, f in SZ))

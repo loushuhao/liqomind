@@ -8,7 +8,7 @@
 
 怎么跑：把四个臂解包到任意目录，然后
     python3 verify_psi_roundtrip.py /path/to/R+0 /path/to/R+A /path/to/R+B /path/to/R+C
-（不带参数时用本轮修订的默认路径。）
+（不带参数时使用默认路径。）
 
 算法（与论文一致）：Born 读出 p_e = sum_r (Re^2 + Im^2)，再对五个专家归一化，
 然后对全部 4*4608 个 token 取均值。
