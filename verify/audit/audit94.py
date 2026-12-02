@@ -22,7 +22,7 @@ def count(pat, ext=None):
     return len([f for f in os.listdir(d) if os.path.isfile(os.path.join(d,f)) and (ext is None or f.endswith(ext))])
 
 # 随包的是 code/reference/（可读版）；归档树 code/SNAP_V7OPT/ 只在工作树里。
-# 两处都试，否则交付区里 mods 会是 None，后面的 '%d' % mods 直接抛 TypeError。
+# 两处都试，否则delivery-zone里 mods 会是 None，后面的 '%d' % mods 直接抛 TypeError。
 def _srcdir():
     for _d in ('reference', 'SNAP_V7OPT'):
         if os.path.isdir(os.path.join(ROOT, 'code', _d)):

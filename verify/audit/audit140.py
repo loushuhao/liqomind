@@ -2,7 +2,7 @@
 """Hundred-and-fortieth audit pass: the delivery zone holds what the repository holds.
 
 Round 117 found that five gate files written during the review had never been copied into
-`交付区/github/liqomind/` — the suite that ran here was not the suite that shipped — and that
+`delivery-zone/github/liqomind/` — the suite that ran here was not the suite that shipped — and that
 `RELEASE_MANIFEST.md` counted 413 files while 396 shipped, because its walk included
 `code/SNAP_V7OPT/`, thirteen archived modules the paper says are *not* in the release.
 
@@ -20,8 +20,8 @@ ROOT = os.environ.get('LIQO_AUDIT_ROOT', os.path.dirname(os.path.dirname(os.path
 ZONES = {
     # The delivery zone is an external volume that is not part of this repository. It is
     # supplied through LIQO_ZONE_ROOT when present; otherwise the check skips (see below).
-    'liqomind': os.path.join(_ZONE_ROOT, '交付区', 'github', 'liqomind'),
-    'lhe': os.path.join(_ZONE_ROOT, '交付区', 'github', 'lhe'),
+    'liqomind': os.path.join(_ZONE_ROOT, 'delivery-zone', 'github', 'liqomind'),
+    'lhe': os.path.join(_ZONE_ROOT, 'delivery-zone', 'github', 'lhe'),
 }
 ZONES = {k: os.path.abspath(v) for k, v in ZONES.items()}
 
@@ -123,7 +123,7 @@ for repo, zone in ZONES.items():
         objs += 0  # 本轮跳过，不记为通过
 
 # ---------- paper zone: the four manuscripts and the ledgers, byte-identical to the repo ----------
-PAPER_ZONE = os.path.join(_ZONE_ROOT, '交付区', '论文')
+PAPER_ZONE = os.path.join(_ZONE_ROOT, 'delivery-zone', '论文')
 PAPER_MAP = [
     ('paper/MAIN_PAPER_FINAL.md', 'MAIN_PAPER_FINAL.md'),
     ('paper/MAIN_PAPER_ZH.md', 'MAIN_PAPER_ZH.md'),

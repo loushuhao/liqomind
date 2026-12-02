@@ -17,7 +17,7 @@ import csv, math, os, sys
 
 def _src_dir(root):
     """随包的是 code/reference/；工作树里另有归档 code/SNAP_V7OPT/。
-    先找随包的那份，再回退——同一个脚本在仓库与交付区都能跑。"""
+    先找随包的那份，再回退——同一个脚本在仓库与delivery-zone都能跑。"""
     import os as _o
     for _d in ("reference", "SNAP_V7OPT"):
         if _o.path.isdir(_o.path.join(root, "code", _d)):

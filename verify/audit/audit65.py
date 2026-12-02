@@ -18,7 +18,7 @@ release contains what ran."""
 import hashlib, io, json, os
 ROOT=os.environ.get('LIQO_AUDIT_ROOT', os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 MOD=os.path.join(ROOT,'code/SNAP_V7OPT')
-# EN 原来没定义：归档树不在包里时（交付区就是这样）会抛 NameError。
+# EN 原来没定义：归档树不在包里时（delivery-zone就是这样）会抛 NameError。
 # 这条检查的本意是「要么随包，要么论文里明说不随包」，所以论文文本必须读进来。
 try:
     EN = io.open(os.path.join(ROOT, 'paper', 'MAIN_PAPER_FINAL.md'), encoding='utf-8').read()

@@ -3093,14 +3093,14 @@ two things before it got far.**
 the protected `v5000/PAPER_MAIN` and `v5000/PAPER_THEORY`, and it is the zone that carries the deliverables:
 
 ```
-交付区/论文        MAIN_PAPER_FINAL.md   NAS 347,639 B (11-19 07:19) ｜ repo 366,108 B (11-19 23:49)
+delivery-zone/论文        MAIN_PAPER_FINAL.md   NAS 347,639 B (11-19 07:19) ｜ repo 366,108 B (11-19 23:49)
                   MAIN_PAPER_ZH.md      NAS 318,254 B ｜ repo 333,468 B
                   THEORY_FINAL.md       NAS  97,916 B ｜ repo 102,083 B
                   THEORY_ZH.md          NAS  91,032 B ｜ repo  94,655 B
                   all eight paper files plus the ledger: 0 match, 9 differ
-交付区/github     liqomind: 23 files identical, 8 documents differ, 3 files exist only locally
+delivery-zone/github     liqomind: 23 files identical, 8 documents differ, 3 files exist only locally
                   lhe:      23 identical, 2 differ (DEPOSIT.md, RELEASE_MANIFEST.md)
-交付区/hf         val_4096.npy md5 cbb60104… verified against MANIFEST ✓
+delivery-zone/hf         val_4096.npy md5 cbb60104… verified against MANIFEST ✓
                   train_4096.npy size 1,811,627,976 B matches; full digest not obtainable over this link
 ```
 
@@ -3229,10 +3229,10 @@ copies of each paper — a flat set, `liqomind/paper/`, and `lhe/paper/` — plu
 zone. All of it now matches the repository byte for byte:
 
 ```
-交付区/论文        22 files copied and verified (8 papers, 4 PDFs, 4 tex, ledger, plus the nested copies)
-交付区/论文/MANIFEST.md5   regenerated, 45 rows, self-verified 45/45
-交付区/github/liqomind   0 differ ｜ 0 NAS-only ｜ 0 repo-only, after syncing 8 documents
-交付区/github/lhe        0 differ ｜ 0 NAS-only ｜ 0 repo-only, after syncing 2
+delivery-zone/论文        22 files copied and verified (8 papers, 4 PDFs, 4 tex, ledger, plus the nested copies)
+delivery-zone/论文/MANIFEST.md5   regenerated, 45 rows, self-verified 45/45
+delivery-zone/github/liqomind   0 differ ｜ 0 NAS-only ｜ 0 repo-only, after syncing 8 documents
+delivery-zone/github/lhe        0 differ ｜ 0 NAS-only ｜ 0 repo-only, after syncing 2
 ```
 
 **The `repo-only` files were build scaffolding, not content.** `adverse_test.log`, `interrupt_run.log`, an empty
@@ -4205,7 +4205,7 @@ the manifest now states the exclusion instead of silently including it.
 **Second, and worse: five gate files written during this review had never been copied to the delivery zone** —
 `code/build/bpb.py`, `audit136.py`, `audit137.py`, `audit138.py`, `audit139.py`. **The suite that runs here was not
 the suite that shipped.** Every round of this goal added a check, reported it green, and delivered the paper
-without it. They are now in `交付区/github/liqomind/`, and the two trees match at 401 files each, with 0 in
+without it. They are now in `delivery-zone/github/liqomind/`, and the two trees match at 401 files each, with 0 in
 either direction.
 
 **The manifest is now recomputed from the shipped set** — 401 files, 26.7 MB, digest `bb5b0ce1…` for `liqomind`
@@ -4238,7 +4238,7 @@ skip:           when the share is not mounted, with the reason printed
 **and again when I deleted a file from the zone deliberately:**
 
 ```
-删掉交付区 audit139  →  FAIL ✓  ✗ … 1 missing: ['verify/audit/audit139.py']
+删掉delivery-zone audit139  →  FAIL ✓  ✗ … 1 missing: ['verify/audit/audit139.py']
 还原                →  PASS ✓
 ```
 
@@ -4269,7 +4269,7 @@ compared only by me remembering to do it. It is now in the same pass:**
 **Both directions fail loudly**, and proved so by appending a byte to the delivered PDF:
 
 ```
-改动交付区 THEORY.pdf  →  FAIL ✓  ✗ every copy in the paper zone matches the repository   1 stale: ['THEORY.pdf']
+改动delivery-zone THEORY.pdf  →  FAIL ✓  ✗ every copy in the paper zone matches the repository   1 stale: ['THEORY.pdf']
 还原                   →  PASS ✓
 ```
 
@@ -4292,7 +4292,7 @@ bilingual parity 5/5, manifest recomputed and distributed (`liqomind` 402 / 26.7
 
 ## Round 120 — the HF zone promises five data files and holds two
 
-**Checking the last ungated zone — `交付区/hf/` — against what the paper says it contains turned up a gap the
+**Checking the last ungated zone — `delivery-zone/hf/` — against what the paper says it contains turned up a gap the
 paper had been papering over.**
 
 **The paper's artefact table said the release's HF zone carries**

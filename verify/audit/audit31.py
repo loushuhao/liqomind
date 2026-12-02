@@ -24,7 +24,7 @@ counts=cur.get('counts',{}); total=cur.get('total',0)
 ck('the record lists every pass', len(counts)>=28, '%d passes' % len(counts))
 print('  passes recorded: %d ｜ total: %d' % (len(counts), total))
 # verify_shares 在无 torch 或无档案的环境里打印 SKIP 并返回 0 项，这是设计行为
-# 这些 pass 需要外部资源（torch 的张量档案、共享盘上的交付区），资源不在时按设计 SKIP。
+# 这些 pass 需要外部资源（torch 的张量档案、共享盘上的delivery-zone），资源不在时按设计 SKIP。
 _BY_DESIGN_SKIP = {'verify_shares.py', 'audit140.py'}
 _skipped = cur.get('skipped', {})
 for f,c in sorted(counts.items()):
